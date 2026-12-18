@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prashanth Lakkam - Interactive Resume & Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Prashanth Lakkam",
+      "jobTitle": "Senior Visual Designer",
+      "url": "http://www.prashanthlakkam.live",
+      "email": "lakkamprashanth7032@gmail.com",
+      "telephone": "+91-9963637745",
+      "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN" },
+      "sameAs": [ "https://www.behance.net/lakkamprashanth7032" ],
+      "alumniOf": [ { "@type": "CollegeOrUniversity", "name": "Bachelor of Arts" } ],
+      "worksFor": [ { "@type": "Organization", "name": "Cognizant" } ],
+      "knowsAbout": [ "Visual Design", "Motion Graphics", "After Effects", "Google Slides", "Premiere Pro", "Photoshop", "Illustrator", "Creative Video Editing", "AI Workflows", "Corporate Presentations", "Healthcare Design Strategy" ],
+      "description": "A dedicated specialist in high-impact visual communications. Senior Graphic & Motion Designer, Creative Video Editor."
+    }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        :root {
+            --bg-main: #FFFFFF;
+            --bg-secondary: #F8F9FA;
+            --text-main: #0F172A;
+            --text-secondary: #4B5563;
+            --accent: #FF3B30;
+            --cta: #0F172A;
+            --cta-text: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 350px;
+        }
+
+        .timeline-item.active {
+            border-left-color: var(--cta);
+            background-color: rgba(124, 58, 237, 0.05);
+        }
+
+        .timeline-item {
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover:not(.active) {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+        .card-hover {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            background: var(--bg-secondary);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent) !important;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .profile-img-container {
+            width: 160px;
+            height: 160px;
+            min-width: 160px;
+            border: 4px solid var(--bg-secondary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.05);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, var(--accent), var(--cta));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-accent {
+            box-shadow: 0 0 40px rgba(255, 59, 48, 0.15);
+        }
+
+        .btn-cta {
+            background-color: var(--cta);
+            color: var(--cta-text);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--cta);
+        }
+
+        .btn-cta:hover {
+            background-color: transparent;
+            color: var(--cta);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(255, 255, 255, 0.1);
+        }
+
+        .custom-cursor {
+            width: 8px;
+            height: 8px;
+            background: #FF3B30;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.15s ease-out;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px rgba(255, 59, 48, 0.5);
+        }
+
+        .custom-cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 59, 48, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.3s ease-out, width 0.3s, height 0.3s;
+            transform: translate(-50%, -50%);
+        }
+
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+
+        @keyframes marquee-ltr {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .marquee-ltr {
+            animation: marquee-ltr 20s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="antialiased bg-white cursor-none">
+    <div class="noise"></div>
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-black/5 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="#" class="flex items-center group cursor-pointer">
+                    <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        class="group-hover:rotate-12 group-hover:scale-110 transition-all duration-300">
+                        <rect width="40" height="40" rx="12" fill="url(#paint0_linear)" fill-opacity="0.15"
+                            class="group-hover:fill-opacity-0.3 transition-all" />
+                        <path d="M13 12H22C25.3137 12 28 14.6863 28 18C28 21.3137 25.3137 24 22 24H13V28"
+                            stroke="url(#paint1_linear)" stroke-width="3.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M13 12V28" stroke="#000000" stroke-width="3.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M21 28L27 28" stroke="#FF3B30" stroke-width="3.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="paint0_linear" x1="0" y1="0" x2="40" y2="40"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FF3B30" />
+                                <stop offset="1" stop-color="#0F172A" />
+                            </linearGradient>
+                            <linearGradient id="paint1_linear" x1="13" y1="12" x2="28" y2="24"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FF3B30" />
+                                <stop offset="1" stop-color="#0F172A" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="ml-3 font-extrabold text-xl tracking-tighter text-[#0F172A]">
+                        PRASHANTH<span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF3B30] to-[#0F172A]">.</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about"
+                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">About</a>
+                    <a href="#experience"
+                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Experience</a>
+                    <a href="#portfolio"
+                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Portfolio</a>
+                    <a href="#skills"
+                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Skills</a>
+                    <a href="#education"
+                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Education</a>
+                    <a href="#certifications"
+                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Certifications</a>
+                    
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-[#6B7280] hover:text-[#0F172A] focus:outline-none"
+                        aria-label="Toggle Navigation">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute w-full bg-white border-b border-black/5 shadow-xl z-50">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="#about"
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">About</a>
+                <a href="#experience"
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Experience</a>
+                <a href="#portfolio"
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Portfolio</a>
+                <a href="#skills"
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Skills</a>
+                <a href="#education"
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Education</a>
+                <a href="#certifications"
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Certifications</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-32">
+
+        <section id="about" class="pt-8 relative">
+            <div
+                class="absolute top-0 right-0 w-96 h-96 bg-[#FF3B30] rounded-full blur-[150px] opacity-10 pointer-events-none">
+            </div>
+            <div
+                class="glass-panel rounded-3xl p-8 md:p-14 flex flex-col lg:flex-row items-center lg:items-start gap-12 relative z-10 border border-white/5 shadow-2xl reveal">
+
+                <div
+                    class="profile-img-container rounded-full overflow-hidden bg-white flex items-center justify-center relative">
+                    <img id="profile-pic" src="https://i.ibb.co/p6m5R3Pc/Whats-App-Image-2024-11-27-at-18-56-52.jpg"
+                        alt="Prashanth Lakkam" class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; document.getElementById('profile-fallback').style.display='flex';">
+                    <div id="profile-fallback"
+                        class="hidden w-full h-full bg-gradient-to-br from-blue-600 to-indigo-700 text-[#0F172A] font-bold text-5xl items-center justify-center">
+                        PL</div>
+                </div>
+
+                <div class="flex-1 space-y-8 text-center lg:text-left">
+                    <div>
+                        <div
+                            class="inline-block px-4 py-1.5 bg-[#FF3B30]/10 border border-[#FF3B30]/20 text-[#FF3B30] rounded-full text-xs font-bold mb-6 uppercase tracking-widest">
+                            Senior Visual Designer (SME)
+                        </div>
+                        <h1 class="text-5xl md:text-6xl font-extrabold text-[#0F172A] leading-tight tracking-tight mb-3">
+                            Prashanth <span class="text-gradient">Lakkam</span></h1>
+                        <h2 class="text-2xl text-[#334155] font-light leading-snug">SENIOR GRAPHIC DESIGNER | MOTION & VIDEO EDITOR | AI POWERED DESIGN SPECIALIST</h2>
+                    </div>
+
+                    <p class="text-lg text-[#334155] leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
+                        A dedicated specialist in high-impact visual communications. From <strong
+                            class="text-[#FF3B30] font-semibold">Googlifying presentations</strong> for global
+                        enterprises to developing healthcare-centric motion graphics, I create results-driven cinematic
+                        digital assets.
+                    </p>
+
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-5 pt-4">
+                        <a href="mailto:lakkamprashanth7032@gmail.com"
+                            class="flex items-center gap-2 bg-[#111827] hover:bg-[#FF3B30] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_20px_40px_-12px_rgba(255,59,48,0.4)] hover:shadow-[0_25px_50px_-12px_rgba(255,59,48,0.5)] hover:-translate-y-1">
+                            <span>&#9993;</span> Hire Me
+                        </a>
+                        <a href="Images/Prashanth_Lakkam_Resume.pdf" download="Prashanth_Lakkam_Resume.pdf"
+                            class="flex items-center gap-2 glass-panel hover:bg-white border border-black/5 hover:border-[#FF3B30]/50 text-[#0F172A] px-8 py-4 rounded-xl font-bold transition-all hover:-translate-y-1 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)]">
+                            <span class="text-[#FF3B30]">⬇</span> Download Resume
+                        </a>
+                        <a href="#certifications"
+                            class="flex items-center gap-2 glass-panel hover:bg-white border border-black/5 hover:border-[#FF3B30]/50 text-[#0F172A] px-8 py-4 rounded-xl font-bold transition-all hover:-translate-y-1 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)]">
+                            <span class="text-[#FF3B30]">&#127894;</span> Certifications
+                        </a>
+                        <div
+                            class="flex items-center gap-3 px-6 py-4 text-[#6B7280] font-medium glass-panel rounded-xl border border-black/5 hover:bg-white transition-colors cursor-default">
+                            <span class="text-[#FF3B30]">&#9742;</span> +91 9963637745
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/4">
+                    <div class="bg-white p-6 rounded-2xl border border-black/5 shadow-sm">
+                        <h3
+                            class="font-bold text-[#0F172A] mb-5 border-b border-black/5 pb-3 text-xs uppercase tracking-widest">
+                            Core Stack</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <a href="https://www.adobe.com/creativecloud/media_125599a11cde7309730b72033f0576b3be42bca06.mp4"
+                                target="_blank" rel="noopener noreferrer"
+                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-blue-500 hover:text-blue-600 transition-all cursor-pointer">After
+                                Effects</a>
+                            <a href="https://www.adobe.com/creativecloud/media_16c53ecf364bb9cffa9323378bb03db696d84f2c7.mp4"
+                                target="_blank" rel="noopener noreferrer"
+                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-blue-500 hover:text-blue-600 transition-all cursor-pointer">Premiere
+                                Pro</a>
+                            <a href="https://www.adobe.com/creativecloud/media_13def703b57ca4bef0817cbc62c3e739add4a603d.mp4"
+                                target="_blank" rel="noopener noreferrer"
+                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-blue-500 hover:text-blue-600 transition-all cursor-pointer">Photoshop</a>
+                            <a href="https://images-tv.adobe.com/mpcv3/7062/d5dea0c7-9a4d-46fa-aee6-5d09e351bf84_1739379948.1920x1080at3000_h264.mp4#_autoplay"
+                                target="_blank" rel="noopener noreferrer"
+                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-blue-500 hover:text-blue-600 transition-all cursor-pointer">Illustrator</a>
+                            <a href="https://www.adobe.com/creativecloud/media_163c65c68b7593c66f272a2754668b55638c2c8.mp4"
+                                target="_blank" rel="noopener noreferrer"
+                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-pink-500 hover:text-pink-600 transition-all cursor-pointer">InDesign</a>
+                            <a href="https://www.adobe.com/creativecloud/media_1272714a60a73950b7139178bb03db696d84f2c.mp4"
+                                target="_blank" rel="noopener noreferrer"
+                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-orange-500 hover:text-orange-600 transition-all cursor-pointer">Animate</a>
+                            <a href="https://www.adobe.com/products/xd.html"
+                                target="_blank" rel="noopener noreferrer"
+                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-purple-500 hover:text-purple-600 transition-all cursor-pointer">Adobe XD</a>
+                            <a href="https://www.youtube.com/watch?v=SUSQqxymCIY" target="_blank"
+                                rel="noopener noreferrer"
+                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-blue-500 hover:text-blue-600 transition-all cursor-pointer">Google
+                                Slides</a>
+                            <a href="https://www.adobe.com/products/firefly.html"
+                                target="_blank" rel="noopener noreferrer"
+                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[8px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-indigo-500 hover:text-indigo-600 transition-all cursor-pointer leading-tight">Gen AI Tools (Firefly, Flow)</a>
+                            <div class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md transition-all">E-learning</div>
+                            <div class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md transition-all">Ms Office</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clients Section -->
+        <section class="py-12 border-y border-white/5 mb-16 overflow-hidden bg-[#F8F9FA] rounded-3xl reveal">
+            <div class="max-w-6xl mx-auto px-4 mb-8 text-center">
+                <h4 class="text-[10px] font-black text-neutral-500 uppercase tracking-[0.4em] inline-block pb-2 border-b border-[#FF3B30]/30">Brand Collaborations & Freelance Projects</h4>
+            </div>
+            <div class="marquee-container relative flex overflow-hidden">
+                <div class="marquee-content marquee-ltr flex items-center gap-24 whitespace-nowrap py-4">
+                    <!-- Duplicate logos for seamless loop -->
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-10 md:h-12 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-10 md:h-12 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-10 md:h-12 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-10 md:h-12 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-10 md:h-12 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-10 md:h-12 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-10 md:h-12 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-10 md:h-12 hover:scale-105 transition-all duration-500 cursor-pointer">
+                </div>
+            </div>
+        </section>
+
+
+        <section id="portfolio" class="scroll-mt-32">
+            <div class="mb-14 text-center">
+                <h2 class="text-4xl font-bold text-[#0F172A] mb-4">Visual Portfolio <span
+                        class="text-gradient">Gallery</span></h2>
+                <p class="text-[#334155] text-lg max-w-3xl mx-auto font-light">
+                    A selection of creative work highlighting expertise in visual storytelling, healthcare motion
+                    graphics, and digital marketing for global brands.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- CRM Medicine Presentation Card -->
+                <div onclick="window.open('Images/A New Dawn in Medicine.pdf', '_blank')" class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
+                    <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden">
+                        <img src="Images/crm_dawn_thumb.png" alt="CRM Medicine Presentation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
+                        <!-- Document Icon Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Healthcare / CRM</div>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">CRM Medicine Presentation</h3>
+                        <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">A cinematic healthcare presentation highlighting leadership in CRM care and innovation in T2D, CKD & HF.</p>
+                        <div class="mt-auto flex flex-wrap gap-2 mb-4">
+                            <a href="Images/A New Dawn in Medicine.pdf" target="_blank" onclick="event.stopPropagation()" class="px-4 py-2 bg-emerald-600 hover:bg-[#FF3B30] text-white text-xs rounded-lg font-bold transition-colors flex items-center gap-2">
+                                <span>PPT Presentation</span>
+                                <span class="text-[10px]">⬇</span>
+                            </a>
+                        </div>
+                        <button onclick="event.stopPropagation(); openCRMModal()" class="w-full py-3 bg-[#FF3B30]/10 border border-emerald-500/20 hover:bg-[#FF3B30]/20 text-[#FF3B30] rounded-xl font-bold text-sm transition-all">View Documentation</button>
+                    </div>
+                </div>
+
+                <!-- Track3D Explainer Video Card -->
+                <div class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
+                    <div onclick="openVideoModal('Images/Video Production Assignment.mp4')" class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden cursor-pointer group/video">
+                        <img src="Images/track3d_thumb.png" alt="Track3D Explainer Video" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover/video:bg-black/40 transition-colors"></div>
+                        <!-- Play Button Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover/video:opacity-100 transition-opacity duration-300">
+                            <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(249,115,22,0.5)] transform scale-90 group-hover/video:scale-100 transition-transform duration-300">
+                                <svg class="w-8 h-8 text-[#0F172A] ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="text-[10px] font-bold text-orange-400 uppercase tracking-widest mb-3">Motion Graphics / Reality Intelligence</div>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Track3D Explainer</h3>
+                        <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">A modern cinematic explainer video for Track3D's reality intelligence platform, featuring kinetic typography.</p>
+                        <div class="mt-auto flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">After Effects</span>
+                            <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Cinematic</span>
+                        </div>
+                        <button onclick="openTrack3DModal()" class="w-full py-3 bg-orange-500/10 border border-orange-500/20 hover:bg-orange-500/20 text-orange-400 rounded-xl font-bold text-sm transition-all">View Documentation</button>
+                    </div>
+                </div>
+
+                <!-- Infomercial-style Animation Card -->
+                <div onclick="openVideoModal('Images/crm_medicine_animation.mp4')" class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
+                    <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden">
+                        <img src="Images/crm_presentation.png" alt="Infomercial-style animation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
+                        <!-- Play Button Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-16 h-16 bg-[#FF3B30] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,59,48,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Healthcare / Animation</div>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Infomercial-style animation</h3>
+                        <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">An engaging, high-impact infomercial-style animation presenting medical solutions with modern visual aesthetics.</p>
+                        <div class="mt-auto flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">After Effects</span>
+                            <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Infomercial</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zero Trust Security Card -->
+                <div onclick="openVideoModal('Images/zero_trust_security.mp4')" class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
+                    <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden">
+                        <img src="Images/zero_trust_security_thumb.jpg" alt="Zero Trust Security" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
+                        <!-- Play Button Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-16 h-16 bg-[#FF3B30] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,59,48,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Security / Motion</div>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Zero Trust Security</h3>
+                        <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">A high-fidelity conceptual animation illustrating the principles of Zero Trust architecture and explicit verification.</p>
+                        <div class="mt-auto flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">After Effects</span>
+                            <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Security</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Safe Touch vs Unsafe Touch Card -->
+                <div onclick="openVideoModal('Images/safe_touch_unsafe_touch.mp4')" class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
+                    <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden">
+                        <img src="Images/safe_touch_unsafe_touch_thumb.jpg" alt="Safe Touch vs Unsafe Touch" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
+                        <!-- Play Button Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-16 h-16 bg-[#FF3B30] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,59,48,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Healthcare / Animation</div>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Safe Touch vs Unsafe Touch</h3>
+                        <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">An educational child safety animation explaining the difference between comfortable and uncomfortable boundaries.</p>
+                        <div class="mt-auto flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">After Effects</span>
+                            <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Educational</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Money Power Season 2 Episode 3 Card -->
+                <div onclick="openVideoModal('Images/money_power_s2_e3.mp4')" class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
+                    <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden">
+                        <img src="Images/money_power_s2_e3_thumb.jpg" alt="Money Power Season 2 Episode 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
+                        <!-- Play Button Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="w-16 h-16 bg-[#FF3B30] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,59,48,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Fintech / Animation</div>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Money Power Season 2 Episode 3</h3>
+                        <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">A professional corporate video explainer highlighting capital innovation and wealth building strategies.</p>
+                        <div class="mt-auto flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">After Effects</span>
+                            <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Corporate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
+                    <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-[#F5F7FA]">
+                        <iframe class="w-full h-full" src="https://www.behance.net/embed/project/127595165?ipt=1"
+                            allowfullscreen lazyload frameborder="0" allow="clipboard-write"></iframe>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Healthcare /
+                            Motion</div>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Apollo Health Series</h3>
+                        <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">Educational motion graphic
+                            shorts: <span class="text-neutral-200">IVF Success Rates</span>, <span
+                                class="text-neutral-200">Menopause Awareness</span>, and <span
+                                class="text-neutral-200">Yoga Benefits</span>.</p>
+                        <div class="mt-auto flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">After
+                                Effects</span>
+                            <span
+                                class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Patient
+                                Ed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
+                    <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-[#F5F7FA]">
+                        <iframe class="w-full h-full"
+                            src="https://drive.google.com/file/d/11Wj8SP60E5S0ND9gHGSyQohj3J8nkkPz/preview"
+                            allowfullscreen lazyload frameborder="0"></iframe>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Enterprise /
+                            Google SME</div>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Googlified Decks</h3>
+                        <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">C-level presentation
+                            redesigns for global firms including <span class="text-neutral-200">Macy's</span>, <span
+                                class="text-neutral-200">Vodafone</span>, and <span class="text-neutral-200">GSK</span>.
+                        </p>
+                        <div class="mt-auto flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Google
+                                Slides</span>
+                            <span
+                                class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Strategy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
+                    <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-[#F5F7FA]">
+                        <iframe class="w-full h-full" src="https://www.behance.net/embed/project/127594353?ipt=1"
+                            allowfullscreen lazyload frameborder="0" allow="clipboard-write"></iframe>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="text-[10px] font-bold text-orange-400 uppercase tracking-widest mb-3">Marketing /
+                            Digital</div>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Doritos & Apollo</h3>
+                        <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">Creative campaign assets for
+                            <span class="text-neutral-200">Doritos Amazing Offers</span> and regional <span
+                                class="text-neutral-200">Apollo Diagnostics</span> launches.</p>
+                        <div class="mt-auto flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Photoshop</span>
+                            <span
+                                class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Branding</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
+                    <div class="h-48 border-b border-black/5 relative flex-shrink-0">
+                        <iframe class="w-full h-full"
+                            src="https://drive.google.com/file/d/1eXvjffyfHFOj-Mzamh0gAhqvaw13A_-G/preview"
+                            allow="autoplay" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-3">IT Services /
+                            Consulting / BPO</div>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Cognizant Technology Solutions Corporation</h3>
+                        <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">PowerPoint presentations
+                            (PPTs), Product demonstration videos, Animated GIFs</p>
+                        <div class="mt-auto flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Presentations</span>
+                            <span
+                                class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Animations</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
+                    <div class="h-48 border-b border-black/5 relative flex-shrink-0">
+                        <iframe class="w-full h-full"
+                            src="https://www.youtube.com/embed/dkAe4DjHwMM?si=fA03AH0aOPX15VGl&rel=0"
+                            title="Next Education Animation Project" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">EdTech /
+                            Animation</div>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Next Education</h3>
+                        <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">Comprehensive e-learning
+                            animation projects with perfectly synced AV educational content.</p>
+                        <div class="mt-auto flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">After
+                                Effects</span>
+                            <span
+                                class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">EdTech</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-gradient-to-br from-blue-600 to-indigo-800 rounded-2xl p-8 shadow-[0_0_30px_rgba(79,70,229,0.3)] flex flex-col items-center justify-center text-center text-[#0F172A] min-h-[350px] relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500">
+                    </div>
+                    <div class="relative z-10 w-full">
+                        <h3 class="text-3xl font-extrabold mb-4">View All Projects</h3>
+                        <p class="text-blue-200 text-sm mb-8 px-4">Explore the complete collection of motion shorts,
+                            editorial designs, and AI projects on my Behance.</p>
+                        <a href="projects.html"
+                            class="inline-block bg-white text-blue-800 px-8 py-4 rounded-xl font-bold shadow-lg hover:bg-neutral-100 hover:scale-105 transition-all">Explore All
+                            Projects</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="scroll-mt-32">
+            <div class="mb-12 text-center lg:text-left">
+                <h2 class="text-4xl font-bold text-[#0F172A] mb-4">Professional <span
+                        class="text-gradient">Experience</span></h2>
+                <p class="text-[#334155] text-lg">A deep dive into my chronological footprint as a Senior Visual
+                    Designer.</p>
+            </div>
+
+            <div class="sr-only">
+                <article>
+                    <h3>Visual Designer (SME)</h3>
+                    <h4>Cognizant (Google SME)</h4><time>Jan 2022 – Present</time>
+                    <ul>
+                        <li>SME for Google Global accounts.</li>
+                        <li>Transformed basic decks.</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3>Senior Graphic Designer</h3>
+                    <h4>Apollo Health</h4><time>2016 – 2022</time>
+                </article>
+                <article>
+                    <h3>Graphic Designer</h3>
+                    <h4>Anantha Cybertech</h4><time>2015 – 2016</time>
+                </article>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10" aria-hidden="true">
+                <div class="lg:col-span-4 space-y-3 border-l-2 border-black/5 pl-6" id="timeline-nav"></div>
+                <div class="lg:col-span-8">
+                    <div class="glass-panel p-10 rounded-3xl shadow-2xl min-h-[420px] relative overflow-hidden"
+                        id="experience-detail"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="scroll-mt-32 relative">
+            <div class="glass-panel p-10 md:p-14 rounded-3xl shadow-2xl relative z-10">
+                <div class="mb-16 text-center">
+                    <h2 class="text-4xl font-bold text-[#0F172A] mb-4">Core <span class="text-gradient">Competencies</span>
+                    </h2>
+                    <p class="text-[#334155] text-lg max-w-2xl mx-auto font-light">Quantifying proficiency across the
+                        strategic and creative spectrum.</p>
+                </div>
+
+                <p class="sr-only">Core Skills: After Effects, Premiere Pro, Photoshop, Illustrator, Google Slides, AI
+                    Video, Presentation Strategy, Motion Design, UI/UX.</p>
+
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="w-full lg:w-1/2 flex justify-center">
+                        <div class="chart-container"><canvas id="skillsChart"></canvas></div>
+                    </div>
+                    <div class="w-full lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <div
+                            class="bg-white/50 p-6 rounded-2xl border border-black/5 hover:border-blue-500/30 transition-colors">
+                            <h4 class="font-bold text-[#FF3B30] text-lg mb-4 flex items-center gap-2"><span
+                                    class="text-2xl">🎬</span> Production</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">After Effects</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Premiere Pro</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Photoshop</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Illustrator</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">InDesign</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Animate</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Adobe XD</div>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white/50 p-6 rounded-2xl border border-black/5 hover:border-purple-500/30 transition-colors">
+                            <h4 class="font-bold text-purple-400 text-lg mb-4 flex items-center gap-2"><span
+                                    class="text-2xl">🎯</span> Strategy</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Google Slides</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">AI Tools (Firefly, Flow)</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">E-learning</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Ms Office</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Visual Strategy</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="scroll-mt-32 text-center">
+            <h2 class="text-4xl font-bold text-[#0F172A] mb-12">Academic <span class="text-gradient">Foundation</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-panel rounded-2xl p-10 card-hover hover:cursor-default">
+                    <div
+                        class="inline-flex items-center justify-center w-16 h-16 bg-[#FF3B30]/10 border border-blue-500/20 text-[#FF3B30] rounded-2xl mb-6 text-3xl shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+                        🎓</div>
+                    <h3 class="text-2xl font-bold text-[#0F172A] mb-2">B.A. Degree</h3>
+                    <p class="text-[#FF3B30] font-medium mb-5">Bachelor of Arts</p>
+                    <div
+                        class="inline-block px-4 py-1.5 bg-white border border-black/5 text-[#334155] text-xs rounded-full font-bold tracking-widest">
+                        2015</div>
+                </div>
+                <div class="glass-panel rounded-2xl p-10 card-hover hover:cursor-default">
+                    <div
+                        class="inline-flex items-center justify-center w-16 h-16 bg-neutral-800 border border-neutral-700 text-neutral-300 rounded-2xl mb-6 text-3xl">
+                        📜</div>
+                    <h3 class="text-2xl font-bold text-[#0F172A] mb-2">Intermediate</h3>
+                    <p class="text-[#334155] font-medium mb-5">College Education</p>
+                    <div
+                        class="inline-block px-4 py-1.5 bg-white border border-black/5 text-[#334155] text-xs rounded-full font-bold tracking-widest">
+                        2007</div>
+                </div>
+                <div class="glass-panel rounded-2xl p-10 card-hover hover:cursor-default">
+                    <div
+                        class="inline-flex items-center justify-center w-16 h-16 bg-neutral-800 border border-neutral-700 text-neutral-300 rounded-2xl mb-6 text-3xl">
+                        🏫</div>
+                    <h3 class="text-2xl font-bold text-[#0F172A] mb-2">SSC</h3>
+                    <p class="text-[#334155] font-medium mb-5">Secondary School</p>
+                    <div
+                        class="inline-block px-4 py-1.5 bg-white border border-black/5 text-[#334155] text-xs rounded-full font-bold tracking-widest">
+                        2003</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications" class="scroll-mt-32 text-center">
+            <h2 class="text-4xl font-bold text-[#0F172A] mb-12">Professional <span
+                    class="text-gradient">Certifications</span></h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cert 1 -->
+                <a href="https://www.udemy.com/certificate/UC-040bf703-3329-490c-ae73-9472f593fe75/" target="_blank"
+                    class="glass-panel border-black/5 rounded-2xl p-8 flex flex-col items-start text-left shadow-xl card-hover group h-full">
+                    <div
+                        class="inline-flex items-center justify-center w-12 h-12 bg-[#7C4DFF]/10 border border-purple-500/20 text-purple-400 rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(168,85,247,0.2)]">
+                        🏅</div>
+                    <h3
+                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF3B30] transition-colors">
+                        Google NotebookLM</h3>
+                    <p class="text-[#334155] text-sm font-semibold mb-4">Udemy</p>
+                    <div class="mt-auto pt-4 border-t border-black/5 w-full flex justify-between items-center">
+                        <span class="text-[11px] text-neutral-500 uppercase tracking-wider font-bold">Valid from Mar
+                            '26</span>
+                        <span class="text-blue-500">↗</span>
+                    </div>
+                </a>
+
+                <!-- Cert 2 -->
+                <a href="https://www.udemy.com/certificate/UC-f7e026cf-3634-4c1b-9deb-4c30122c398a/" target="_blank"
+                    class="glass-panel border-black/5 rounded-2xl p-8 flex flex-col items-start text-left shadow-xl card-hover group h-full">
+                    <div
+                        class="inline-flex items-center justify-center w-12 h-12 bg-[#FF3B30]/10 border border-blue-500/20 text-[#FF3B30] rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+                        🏅</div>
+                    <h3
+                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF3B30] transition-colors">
+                        Prompt Engineering With Gemini For Beginners</h3>
+                    <p class="text-[#334155] text-sm font-semibold mb-4">Udemy</p>
+                    <div class="mt-auto pt-4 border-t border-black/5 w-full flex justify-between items-center">
+                        <span class="text-[11px] text-neutral-500 uppercase tracking-wider font-bold">Valid from Mar
+                            '26</span>
+                        <span class="text-blue-500">↗</span>
+                    </div>
+                </a>
+
+                <!-- Cert 3 -->
+                <a href="https://www.udemy.com/certificate/UC-5c104976-963a-45a2-b78a-1aede03ef126/" target="_blank"
+                    class="glass-panel border-black/5 rounded-2xl p-8 flex flex-col items-start text-left shadow-xl card-hover group h-full">
+                    <div
+                        class="inline-flex items-center justify-center w-12 h-12 bg-pink-500/10 border border-pink-500/20 text-pink-400 rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(236,72,153,0.2)]">
+                        🏅</div>
+                    <h3
+                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF3B30] transition-colors">
+                        Adobe Firefly: A Guide to AI Art, Generative AI</h3>
+                    <p class="text-[#334155] text-sm font-semibold mb-4">Udemy</p>
+                    <div class="mt-auto pt-4 border-t border-black/5 w-full flex justify-between items-center">
+                        <span class="text-[11px] text-neutral-500 uppercase tracking-wider font-bold">Valid from Mar
+                            '26</span>
+                        <span class="text-blue-500">↗</span>
+                    </div>
+                </a>
+
+                <!-- Cert 4 -->
+                <a href="https://www.udemy.com/certificate/UC-34558dba-dd01-4ba4-9ca4-a4cdd8d5d108/" target="_blank"
+                    class="glass-panel border-black/5 rounded-2xl p-8 flex flex-col items-start text-left shadow-xl card-hover group h-full">
+                    <div
+                        class="inline-flex items-center justify-center w-12 h-12 bg-[#7C4DFF]/10 border border-indigo-500/20 text-[#FF3B30] rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(99,102,241,0.2)]">
+                        🏅</div>
+                    <h3
+                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF3B30] transition-colors">
+                        Adobe Premiere Pro CC Essentials</h3>
+                    <p class="text-[#334155] text-sm font-semibold mb-4">Udemy</p>
+                    <div class="mt-auto pt-4 border-t border-black/5 w-full flex justify-between items-center">
+                        <span class="text-[11px] text-neutral-500 uppercase tracking-wider font-bold">Valid from Mar
+                            '26</span>
+                        <span class="text-blue-500">↗</span>
+                    </div>
+                </a>
+
+                <!-- Cert 5 -->
+                <a href="https://www.udemy.com/certificate/UC-cb2f1432-f20a-486c-9980-cb25e35a805f/" target="_blank"
+                    class="glass-panel border-black/5 rounded-2xl p-8 flex flex-col items-start text-left shadow-xl card-hover group h-full">
+                    <div
+                        class="inline-flex items-center justify-center w-12 h-12 bg-teal-500/10 border border-teal-500/20 text-teal-400 rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(20,184,166,0.2)]">
+                        🏅</div>
+                    <h3
+                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF3B30] transition-colors">
+                        Adobe After Effects CC Bootcamp</h3>
+                    <p class="text-[#334155] text-sm font-semibold mb-4">Udemy</p>
+                    <div class="mt-auto pt-4 border-t border-black/5 w-full flex justify-between items-center">
+                        <span class="text-[11px] text-neutral-500 uppercase tracking-wider font-bold">Valid from Mar
+                            '26</span>
+                        <span class="text-blue-500">↗</span>
+                    </div>
+                </a>
+
+                <!-- Cert 6 -->
+                <a href="https://www.udemy.com/certificate/UC-a8e13086-bd34-412d-b42c-c48e175fee60/" target="_blank"
+                    class="glass-panel border-black/5 rounded-2xl p-8 flex flex-col items-start text-left shadow-xl card-hover group h-full">
+                    <div
+                        class="inline-flex items-center justify-center w-12 h-12 bg-[#FF3B30]/10 border border-emerald-500/20 text-[#FF3B30] rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                        🏅</div>
+                    <h3
+                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF3B30] transition-colors">
+                        Google Gemini 2.5: Master AI for Smarter Work</h3>
+                    <p class="text-[#334155] text-sm font-semibold mb-4">Udemy</p>
+                    <div class="mt-auto pt-4 border-t border-black/5 w-full flex justify-between items-center">
+                        <span class="text-[11px] text-neutral-500 uppercase tracking-wider font-bold">Valid from Oct
+                            '25</span>
+                        <span class="text-blue-500">↗</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CRM Modal -->
+    <div id="crm-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm" onclick="closeCRMModal()"></div>
+        <div class="glass-panel w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl relative z-10 border border-black/5 shadow-2xl custom-scrollbar animate-in fade-in zoom-in duration-300">
+            <div class="sticky top-0 right-0 p-6 flex justify-end z-20">
+                <button onclick="closeCRMModal()" class="w-10 h-10 flex items-center justify-center bg-white border border-black/5 rounded-full text-[#0F172A] hover:bg-neutral-800 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="px-8 pb-12 md:px-12">
+                <div class="text-[11px] font-extrabold text-[#FF3B30] uppercase tracking-[0.2em] mb-4">Project Documentation</div>
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-8 tracking-tight">CRM Medicine Presentation</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-4">Objective</h4>
+                            <p class="text-neutral-400 leading-relaxed">Create a cinematic healthcare presentation highlighting:</p>
+                            <ul class="mt-2 space-y-2 text-neutral-300">
+                                <li class="flex gap-2"><span class="text-emerald-500">✓</span> Leadership in CRM healthcare</li>
+                                <li class="flex gap-2"><span class="text-emerald-500">✓</span> Innovation in T2D, CKD & HF</li>
+                                <li class="flex gap-2"><span class="text-emerald-500">✓</span> Global mission to improve lives</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-4">Core Message</h4>
+                            <div class="bg-[#FF3B30]/10 border-l-4 border-emerald-500 p-6 rounded-r-xl">
+                                <p class="text-xl text-white font-medium italic leading-relaxed">“We are leaders in CRM care, and together we can improve 1 billion lives globally.”</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-3">Target Audience</h4>
+                                <ul class="text-neutral-300 text-sm space-y-1">
+                                    <li>Healthcare Professionals</li>
+                                    <li>Pharma Stakeholders</li>
+                                    <li>Internal Teams</li>
+                                    <li>Corporate Leadership</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-3">Key Topics</h4>
+                                <ul class="text-neutral-300 text-sm space-y-1">
+                                    <li>Type-2 Diabetes (T2D)</li>
+                                    <li>Chronic Kidney Disease (CKD)</li>
+                                    <li>Heart Failure (HF)</li>
+                                    <li>CRM Conditions</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="bg-white/5 p-6 rounded-2xl border border-white/5">
+                            <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-4">Creative Direction</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-neutral-900 flex items-center justify-center text-xl">🎬</div>
+                                    <div>
+                                        <div class="text-white font-bold text-sm">Cinematic Style</div>
+                                        <div class="text-neutral-500 text-xs">Premium healthcare look, Inspirational storytelling</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-neutral-900 flex items-center justify-center text-xl">✨</div>
+                                    <div>
+                                        <div class="text-white font-bold text-sm">Motion Graphics</div>
+                                        <div class="text-neutral-500 text-xs">Smooth cinematic transitions, Minimal elegant animations</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-4">Color Palette</h4>
+                            <div class="flex gap-3">
+                                <div class="group relative">
+                                    <div class="w-10 h-10 rounded-lg shadow-lg border border-black/5" style="background-color: #00E47C"></div>
+                                    <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[8px] text-neutral-500 opacity-0 group-hover:opacity-100 transition-opacity">#00E47C</span>
+                                </div>
+                                <div class="group relative">
+                                    <div class="w-10 h-10 rounded-lg shadow-lg border border-black/5" style="background-color: #005D19"></div>
+                                    <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[8px] text-neutral-500 opacity-0 group-hover:opacity-100 transition-opacity">#005D19</span>
+                                </div>
+                                <div class="group relative">
+                                    <div class="w-10 h-10 rounded-lg shadow-lg border border-black/5" style="background-color: #66EFB0"></div>
+                                    <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[8px] text-neutral-500 opacity-0 group-hover:opacity-100 transition-opacity">#66EFB0</span>
+                                </div>
+                                <div class="group relative">
+                                    <div class="w-10 h-10 rounded-lg shadow-lg border border-black/5" style="background-color: #CCFAE5"></div>
+                                    <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[8px] text-neutral-500 opacity-0 group-hover:opacity-100 transition-opacity">#CCFAE5</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-4">Deliverables</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="Images/A New Dawn in Medicine.pdf" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-[#FF3B30] text-white text-xs rounded-lg font-bold transition-colors flex items-center gap-2">
+                                    <span>PPT Presentation</span>
+                                    <span class="text-[10px]">⬇</span>
+                                </a>
+                                <span class="px-4 py-2 bg-neutral-800 text-[#0F172A] text-xs rounded-lg font-bold">Motion Graphics Video</span>
+                                <span class="px-4 py-2 bg-neutral-800 text-[#0F172A] text-xs rounded-lg font-bold">Voice-over Script</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 pt-12 border-t border-black/5">
+                    <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-6">Scene Summary</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+                        <div class="p-4 bg-white/30 border border-black/5 rounded-xl text-center">
+                            <div class="text-[#0F172A] font-bold text-[10px] mb-1">New Dawn</div>
+                            <div class="text-[8px] text-neutral-500 uppercase tracking-tighter">Hope & Innovation</div>
+                        </div>
+                        <div class="p-4 bg-white/30 border border-black/5 rounded-xl text-center">
+                            <div class="text-[#0F172A] font-bold text-[10px] mb-1">History</div>
+                            <div class="text-[8px] text-neutral-500 uppercase tracking-tighter">Breakthroughs</div>
+                        </div>
+                        <div class="p-4 bg-white/30 border border-black/5 rounded-xl text-center">
+                            <div class="text-[#0F172A] font-bold text-[10px] mb-1">Leadership</div>
+                            <div class="text-[8px] text-neutral-500 uppercase tracking-tighter">Market-leading</div>
+                        </div>
+                        <div class="p-4 bg-white/30 border border-black/5 rounded-xl text-center">
+                            <div class="text-[#0F172A] font-bold text-[10px] mb-1">Growth</div>
+                            <div class="text-[8px] text-neutral-500 uppercase tracking-tighter">Opportunities</div>
+                        </div>
+                        <div class="p-4 bg-white/30 border border-black/5 rounded-xl text-center">
+                            <div class="text-[#0F172A] font-bold text-[10px] mb-1">1B Lives</div>
+                            <div class="text-[8px] text-neutral-500 uppercase tracking-tighter">Global Mission</div>
+                        </div>
+                        <div class="p-4 bg-white/30 border border-black/5 rounded-xl text-center">
+                            <div class="text-[#0F172A] font-bold text-[10px] mb-1">Improving Lives</div>
+                            <div class="text-[8px] text-neutral-500 uppercase tracking-tighter">Patient Care</div>
+                        </div>
+                        <div class="p-4 bg-white/30 border border-black/5 rounded-xl text-center">
+                            <div class="text-[#0F172A] font-bold text-[10px] mb-1">Future Bright</div>
+                            <div class="text-[8px] text-neutral-500 uppercase tracking-tighter">Innovation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Track3D Modal -->
+    <div id="track3d-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm" onclick="closeTrack3DModal()"></div>
+        <div class="glass-panel w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl relative z-10 border border-black/5 shadow-2xl custom-scrollbar animate-in fade-in zoom-in duration-300">
+            <div class="sticky top-0 right-0 p-6 flex justify-end z-20">
+                <button onclick="closeTrack3DModal()" class="w-10 h-10 flex items-center justify-center bg-white border border-black/5 rounded-full text-[#0F172A] hover:bg-neutral-800 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="px-8 pb-12 md:px-12">
+                <div class="text-[11px] font-extrabold text-orange-400 uppercase tracking-[0.2em] mb-4">Project Documentation</div>
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-8 tracking-tight">Track3D - Reality Intelligence Explainer</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="text-orange-400 font-bold uppercase text-xs tracking-widest mb-4">Creative Process</h4>
+                            <ul class="space-y-3 text-neutral-300">
+                                <li class="flex gap-3"><span class="text-orange-500">▹</span> Research and concept development</li>
+                                <li class="flex gap-3"><span class="text-orange-500">▹</span> Storyboarding and scene planning</li>
+                                <li class="flex gap-3"><span class="text-orange-500">▹</span> Modern cinematic visual direction</li>
+                                <li class="flex gap-3"><span class="text-orange-500">▹</span> Typography and motion planning</li>
+                                <li class="flex gap-3"><span class="text-orange-500">▹</span> Smooth transitions and animation flow</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-orange-400 font-bold uppercase text-xs tracking-widest mb-4">Visual Style & Mood</h4>
+                            <div class="bg-orange-500/10 border-l-4 border-orange-500 p-6 rounded-r-xl">
+                                <p class="text-lg text-[#0F172A] font-medium leading-relaxed">Professional, modern, engaging, and cinematic approach with high-contrast typography.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-orange-400 font-bold uppercase text-xs tracking-widest mb-4">Color Palette</h4>
+                            <div class="flex flex-wrap gap-4">
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="w-12 h-12 rounded-xl border border-black/5" style="background-color: #003366"></div>
+                                    <span class="text-[9px] text-neutral-500 uppercase font-bold">Deep Blue</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="w-12 h-12 rounded-xl border border-black/5" style="background-color: #FF6600"></div>
+                                    <span class="text-[9px] text-neutral-500 uppercase font-bold">Orange</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="w-12 h-12 rounded-xl border border-black/5" style="background-color: #FFFFFF"></div>
+                                    <span class="text-[9px] text-neutral-500 uppercase font-bold">White</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="w-12 h-12 rounded-xl border border-black/5" style="background-color: #333333"></div>
+                                    <span class="text-[9px] text-neutral-500 uppercase font-bold">Grey</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="w-12 h-12 rounded-xl border border-black/5" style="background-color: #00FFFF"></div>
+                                    <span class="text-[9px] text-neutral-500 uppercase font-bold">Cyan</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="bg-white/50 p-6 rounded-2xl border border-black/5">
+                            <h4 class="text-orange-400 font-bold uppercase text-xs tracking-widest mb-6">Production Workflow</h4>
+                            <div class="space-y-6">
+                                <div class="relative pl-8 border-l border-black/5">
+                                    <div class="absolute -left-1.5 top-0 w-3 h-3 rounded-full bg-orange-500"></div>
+                                    <div class="text-[#0F172A] font-bold text-sm uppercase tracking-tighter mb-1">Pre-Production</div>
+                                    <p class="text-xs text-neutral-500 leading-relaxed">Requirement analysis, Content planning, Asset collection</p>
+                                </div>
+                                <div class="relative pl-8 border-l border-black/5">
+                                    <div class="absolute -left-1.5 top-0 w-3 h-3 rounded-full bg-orange-500"></div>
+                                    <div class="text-[#0F172A] font-bold text-sm uppercase tracking-tighter mb-1">Production</div>
+                                    <p class="text-xs text-neutral-500 leading-relaxed">Design creation, Motion graphics animation, Video editing, Audio integration</p>
+                                </div>
+                                <div class="relative pl-8 border-l border-black/5">
+                                    <div class="absolute -left-1.5 top-0 w-3 h-3 rounded-full bg-orange-500"></div>
+                                    <div class="text-[#0F172A] font-bold text-sm uppercase tracking-tighter mb-1">Post-Production</div>
+                                    <p class="text-xs text-neutral-500 leading-relaxed">Quality check, Rendering & export, Final review</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-orange-400 font-bold uppercase text-xs tracking-widest mb-4">Motion Features</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="px-4 py-4 bg-white rounded-xl border border-black/10 text-xs text-[#0F172A] font-bold uppercase tracking-widest text-center shadow-sm hover:border-[#FF3B30]/30 transition-colors">Kinetic Typography</div>
+                                <div class="px-4 py-4 bg-white rounded-xl border border-black/10 text-xs text-[#0F172A] font-bold uppercase tracking-widest text-center shadow-sm hover:border-[#FF3B30]/30 transition-colors">Seamless Transitions</div>
+                                <div class="px-4 py-4 bg-white rounded-xl border border-black/10 text-xs text-[#0F172A] font-bold uppercase tracking-widest text-center shadow-sm hover:border-[#FF3B30]/30 transition-colors">Dynamic Motion</div>
+                                <div class="px-4 py-4 bg-white rounded-xl border border-black/10 text-xs text-[#0F172A] font-bold uppercase tracking-widest text-center shadow-sm hover:border-[#FF3B30]/30 transition-colors">Audio-Sync</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-orange-400 font-bold uppercase text-xs tracking-widest mb-4">Tech Stack</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="px-4 py-4 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">After Effects</div>
+                                <div class="px-4 py-4 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Premiere Pro</div>
+                                <div class="px-4 py-4 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Photoshop</div>
+                                <div class="px-4 py-4 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Illustrator</div>
+                                <div class="px-4 py-4 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Google Slides</div>
+                                <div class="px-4 py-4 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">AI Video</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-[#0A0A0A] text-neutral-400 py-24 border-t border-white/5 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+                <div class="space-y-8">
+                    <div class="flex items-center group">
+                        <div class="font-extrabold text-2xl tracking-tighter text-white">
+                            PRASHANTH<span class="text-[#FF3B30]">.</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed max-w-xs font-light text-neutral-500">
+                        Senior Visual Designer specializing in cinematic motion graphics, healthcare innovation, and strategic visual storytelling.
+                    </p>
+                </div>
+                
+                <div class="space-y-8">
+                    <h4 class="text-white font-bold uppercase text-xs tracking-[0.2em]">Navigation</h4>
+                    <ul class="space-y-4 text-sm font-light">
+                        <li><a href="#about" class="hover:text-[#FF3B30] transition-colors">About</a></li>
+                        <li><a href="#experience" class="hover:text-[#FF3B30] transition-colors">Experience</a></li>
+                        <li><a href="projects.html" class="hover:text-[#FF3B30] transition-colors">Portfolio</a></li>
+                        <li><a href="#skills" class="hover:text-[#FF3B30] transition-colors">Skills</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-8">
+                    <h4 class="text-white font-bold uppercase text-xs tracking-[0.2em]">Connect</h4>
+                    <ul class="space-y-4 text-sm font-light">
+                        <li><a href="mailto:lakkamprashanth7032@gmail.com" class="hover:text-[#FF3B30] transition-colors flex items-center gap-3"><span class="text-[#FF3B30]">✉</span> lakkamprashanth7032@gmail.com</a></li>
+                        <li><a href="tel:9963637745" class="hover:text-[#FF3B30] transition-colors flex items-center gap-3"><span class="text-[#FF3B30]">☏</span> +91 9963637745</a></li>
+                        <li><a href="https://www.behance.net/lakkamprashanth7032" target="_blank" class="hover:text-[#FF3B30] transition-colors flex items-center gap-3"><span class="text-[#FF3B30]">🎨</span> Behance Portfolio</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-8">
+                    <h4 class="text-white font-bold uppercase text-xs tracking-[0.2em]">Location</h4>
+                    <div class="flex items-start gap-3 text-sm font-light text-neutral-500">
+                        <span class="text-[#FF3B30]">📍</span> Hyderabad, Telangana, India
+                    </div>
+                    <div class="pt-4">
+                        <a href="projects.html" class="inline-block px-6 py-2 border border-white/10 rounded-full text-xs font-bold text-white hover:bg-[#FF3B30] hover:border-[#FF3B30] transition-all">View All Work</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-xs text-neutral-600 font-medium tracking-wide">© 2024 Prashanth Lakkam. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <span class="text-[10px] text-neutral-700 uppercase tracking-[0.3em] font-bold">Premium Design Portfolio</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919963637745?text=Hi!%20This%20is%20Prashanth%20Lakkam%20%E2%80%94%20Motion%20Graphics%20Expert%20%26%20Creative%20Video%20Editor.%0AI%E2%80%99m%20currently%20open%20to%20new%20opportunities.%20Please%20let%20me%20know%20if%20you%E2%80%99re%20hiring%20for%20graphic%20design%20or%20video%20editing%20roles%2C%20or%20if%20you%20have%20any%20projects%20I%20can%20assist%20with."
+        target="_blank" rel="noopener noreferrer"
+        class="fixed bottom-8 right-8 z-50 bg-[#25D366] text-[#0F172A] p-4 rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] hover:scale-110 hover:shadow-[0_10px_40px_rgba(37,211,102,0.6)] transition-all duration-300 flex items-center justify-center group"
+        aria-label="WhatsApp Chat">
+        <svg class="w-8 h-8 relative z-10" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
+        <div class="absolute w-full h-full bg-[#25D366] rounded-full z-0 animate-ping opacity-50"></div>
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn" aria-label="Scroll to top"
+        class="fixed bottom-28 right-8 z-40 bg-[#F8F9FA] text-[#0F0F0F] p-3 rounded-full shadow-2xl border border-neutral-200 hover:bg-[#FF3B30] hover:text-[#0F172A] transition-all duration-500 transform translate-y-20 opacity-0 flex items-center justify-center group pointer-events-none">
+        <svg class="w-6 h-6 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path>
+        </svg>
+    </button>
+
+    <script>
+        function openCRMModal() {
+            const m = document.getElementById('crm-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCRMModal() {
+            const m = document.getElementById('crm-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openTrack3DModal() {
+            const m = document.getElementById('track3d-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeTrack3DModal() {
+            const m = document.getElementById('track3d-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Video Modal Logic
+        function openVideoModal(src) {
+            const m = document.getElementById('video-modal');
+            const v = document.getElementById('modal-video');
+            const s = document.getElementById('video-source');
+            s.src = src;
+            v.load();
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            v.play();
+            document.body.style.overflow = 'hidden';
+        }
+        function closeVideoModal() {
+            const m = document.getElementById('video-modal');
+            const v = document.getElementById('modal-video');
+            v.pause();
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        const expData = [
+            { company: 'Cognizant (Google SME)', role: 'Visual Designer (SME)', duration: 'Jan 2022 – Present', highlights: ['SME for Google Global accounts: Macy’s, Vodafone, GSK.', 'Transformed basic decks into C-level professional assets.', 'Redesigned 48 signature slides in 24 hours.'] },
+            { company: 'Apollo Health', role: 'Senior Graphic Designer', duration: '2016 – 2022', highlights: ['Led motion graphic strategy for patient education.', 'Developed IVF, Menopause, and Yoga animations.'] },
+            { company: 'Anantha Cybertech', role: 'Graphic Designer', duration: '2015 – 2016', highlights: ['Lead designer for UK e-commerce platforms.', 'Created digital marketing campaigns.'] }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Custom Cursor Logic
+            const cursor = document.querySelector('.custom-cursor');
+            const follower = document.querySelector('.custom-cursor-follower');
+            
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                
+                setTimeout(() => {
+                    follower.style.left = e.clientX + 'px';
+                    follower.style.top = e.clientY + 'px';
+                }, 50);
+            });
+
+            document.querySelectorAll('a, button, .project-card').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    follower.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                    follower.style.backgroundColor = 'rgba(255, 59, 48, 0.1)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    follower.style.transform = 'translate(-50%, -50%) scale(1)';
+                    follower.style.backgroundColor = 'transparent';
+                });
+            });
+
+            // Reveal Animation on Scroll
+            const reveals = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(el => revealObserver.observe(el));
+
+            // Scroll to Top Logic
+            const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+                    scrollToTopBtn.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                } else {
+                    scrollToTopBtn.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                    scrollToTopBtn.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                }
+            });
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ScrollSpy Logic for Navbar
+            const sections = document.querySelectorAll('main section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (window.scrollY >= (sectionTop - 250)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('text-[#0F172A]', 'underline', 'decoration-blue-500', 'underline-offset-8', 'decoration-2');
+                        link.classList.remove('text-[#334155]');
+                    } else {
+                        link.classList.remove('underline', 'decoration-blue-500', 'underline-offset-8', 'decoration-2', 'text-[#0F172A]');
+                        link.classList.add('text-[#334155]');
+                        link.classList.remove('text-blue-400');
+                    }
+                });
+            });
+
+            const mb = document.getElementById('mobile-menu-btn'), m = document.getElementById('mobile-menu');
+            if (mb && m) { mb.addEventListener('click', () => m.classList.toggle('hidden')); document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => m.classList.add('hidden'))); }
+
+            const nav = document.getElementById('timeline-nav'), detail = document.getElementById('experience-detail');
+            expData.forEach((job, i) => {
+                const b = document.createElement('div'); b.className = `timeline-item cursor-pointer p-5 -ml-6 border-l-2 border-transparent rounded-r-xl mb-2 ${i === 0 ? 'active' : ''}`;
+                b.innerHTML = `<h4 class="font-bold text-[#0F172A] text-lg">${job.company}</h4><p class="text-sm text-blue-400 font-medium">${job.duration}</p>`;
+                b.onclick = () => { document.querySelectorAll('.timeline-item').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderJ(job); };
+                nav.appendChild(b);
+            });
+            function renderJ(j) { detail.innerHTML = `<div class="animate-fade-in absolute w-full h-full inset-0 p-10"><div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div><h3 class="text-3xl font-extrabold text-[#0F172A] relative z-10">${j.role}</h3><p class="text-xl text-[#FF3B30] font-bold mb-8 relative z-10">${j.company}</p><ul class="space-y-6 relative z-10">${j.highlights.map(h => `<li class="flex gap-4 items-start"><span class="text-[#FF3B30] text-lg mt-0.5">◈</span><span class="text-[#334155] leading-relaxed font-medium text-lg">${h}</span></li>`).join('')}</ul></div>`; }
+            renderJ(expData[0]);
+
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            Chart.defaults.color = '#737373'; Chart.defaults.font.family = 'Inter';
+            new Chart(ctx, {
+                type: 'radar',
+                data: { labels: ['Presentation', 'Motion', 'Video', 'AI', 'UI/UX', 'Brand'], datasets: [{ data: [98, 94, 90, 85, 82, 95], backgroundColor: 'rgba(59, 130, 246, 0.2)', borderColor: 'rgba(59, 130, 246, 1)', pointBackgroundColor: '#fff', borderWidth: 2, pointBorderColor: 'rgba(59, 130, 246, 1)', pointRadius: 4 }] },
+                options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100, ticks: { display: false }, grid: { color: 'rgba(255,255,255,0.05)' }, angleLines: { color: 'rgba(255,255,255,0.05)' }, pointLabels: { color: '#a3a3a3', font: { size: 12, weight: 'bold' } } } }, plugins: { legend: { display: false } } }
+            });
+        });
+    </script>
+    <!-- Video Modal -->
+    <div id="video-modal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-md" onclick="closeVideoModal()"></div>
+        <div class="w-full max-w-5xl aspect-video relative z-10 rounded-2xl overflow-hidden shadow-2xl border border-neutral-800 animate-in fade-in zoom-in duration-300">
+            <button onclick="closeVideoModal()" class="absolute top-6 right-6 w-10 h-10 flex items-center justify-center bg-black/50 hover:bg-black/80 text-[#0F172A] rounded-full transition-colors z-20">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <video id="modal-video" controls class="w-full h-full object-contain bg-black">
+                <source id="video-source" src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+</body>
+
+</html>

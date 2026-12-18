@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Gallery | Prashanth Lakkam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        :root {
+            --bg-main: #0F0F0F;
+            --bg-secondary: #1A1A1A;
+            --text-main: #FFFFFF;
+            --text-secondary: #94A3B8;
+            --accent: #FF3B30;
+            --cta: #FF3B30;
+            --cta-text: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, var(--accent), #FFFFFF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            background: linear-gradient(145deg, var(--bg-secondary), var(--bg-main));
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent) !important;
+            z-index: 10;
+        }
+
+        .filter-btn {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-btn.active {
+            background-color: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px -10px rgba(255, 59, 48, 0.5);
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .custom-cursor {
+            width: 8px;
+            height: 8px;
+            background: #FF3B30;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.15s ease-out;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px rgba(255, 59, 48, 0.5);
+        }
+
+        .custom-cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 59, 48, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.3s ease-out, width 0.3s, height 0.3s;
+            transform: translate(-50%, -50%);
+        }
+
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes marquee-ltr {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .marquee-ltr {
+            animation: marquee-ltr 20s linear infinite;
+        }
+    </style>
+</head>
+
+<body class="antialiased bg-[#0F0F0F] cursor-none">
+    <div class="noise"></div>
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-[#0F0F0F]/80 backdrop-blur-xl border-b border-white/5 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="flex justify-between h-20 items-center">
+                <a href="index.html" class="flex items-center group">
+                    <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="group-hover:rotate-12 transition-transform">
+                        <rect width="40" height="40" rx="12" fill="url(#p0)" fill-opacity="0.15" />
+                        <path d="M13 12H22C25.3137 12 28 14.6863 28 18C28 21.3137 25.3137 24 22 24H13V28" stroke="url(#p1)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M13 12V28" stroke="#000000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="p0" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#FF3B30" /><stop offset="1" stop-color="#0F172A" /></linearGradient>
+                            <linearGradient id="p1" x1="13" y1="12" x2="28" y2="24"><stop stop-color="#FF3B30" /><stop offset="1" stop-color="#0F172A" /></linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="ml-3 font-extrabold text-lg tracking-tighter text-white">PRASHANTH<span class="text-[#FF3B30]">.</span></div>
+                </a>
+
+                <a href="index.html" class="flex items-center gap-2 text-neutral-600 hover:text-[#FF3B30] transition-colors font-semibold text-sm">
+                    <span>←</span> Back to Overview
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        
+        <!-- Hero Section -->
+        <div class="text-center mb-20">
+            <h1 class="text-5xl md:text-7xl font-black text-white mb-6 tracking-tight">Creative <span class="text-gradient">Portfolio</span></h1>
+            <p class="text-xl text-neutral-400 max-w-2xl mx-auto font-light leading-relaxed">
+                Exploring the intersection of cinematic motion, healthcare innovation, and strategic visual storytelling.
+            </p>
+        </div>
+
+        <!-- Clients Section -->
+        <section class="py-10 border-y border-white/5 mb-20 overflow-hidden bg-[#F8F9FA] rounded-3xl reveal">
+            <div class="max-w-6xl mx-auto px-4 mb-8 text-center">
+                <h4 class="text-[10px] font-black text-neutral-500 uppercase tracking-[0.4em] inline-block pb-2 border-b border-[#FF3B30]/30">Brand Collaborations & Freelance Projects</h4>
+            </div>
+            <div class="marquee-container relative flex overflow-hidden">
+                <div class="marquee-content marquee-ltr flex items-center gap-24 whitespace-nowrap py-2">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-8 md:h-10 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-8 md:h-10 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-8 md:h-10 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-8 md:h-10 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-8 md:h-10 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-8 md:h-10 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-8 md:h-10 hover:scale-105 transition-all duration-500 cursor-pointer">
+                    <img src="Images/Dr._Reddy's_Laboratories_logo.svg.png" alt="Dr. Reddy's" class="h-8 md:h-10 hover:scale-105 transition-all duration-500 cursor-pointer">
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Bar -->
+        <div class="flex flex-wrap justify-center gap-3 mb-16 reveal" id="filter-bar">
+            <button class="filter-btn active px-6 py-2.5 rounded-full text-sm font-bold transition-all shadow-md hover:shadow-lg" data-filter="all">All Projects</button>
+            <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold transition-all shadow-sm hover:shadow-md hover:border-[#FF3B30]/50" data-filter="healthcare">Healthcare</button>
+            <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold transition-all shadow-sm hover:shadow-md hover:border-[#FF3B30]/50" data-filter="motion">Motion Graphics</button>
+            <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold transition-all shadow-sm hover:shadow-md hover:border-[#FF3B30]/50" data-filter="presentation">Presentations</button>
+            <button class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold transition-all shadow-sm hover:shadow-md hover:border-[#FF3B30]/50" data-filter="digital">Digital & AI</button>
+        </div>
+
+        <!-- Project Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal" id="project-grid">
+            <!-- Project 1: CRM Medicine -->
+            <div onclick="window.open('Images/A New Dawn in Medicine.pdf', '_blank')" class="project-card glass-panel rounded-3xl overflow-hidden card-hover flex flex-col group cursor-pointer" data-category="healthcare presentation">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="Images/crm_dawn_thumb.png" alt="CRM Medicine" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover:bg-black/40 transition-colors"></div>
+                    <!-- Document Icon Overlay -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="w-20 h-20 bg-emerald-600 rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(16,185,129,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-6">
+                        <span class="px-3 py-1 bg-[#FF3B30] text-white text-[10px] font-black uppercase tracking-widest rounded-md">Healthcare</span>
+                    </div>
+                </div>
+                <div class="p-8 flex-grow flex flex-col">
+                    <h3 class="text-2xl font-bold text-white mb-3">CRM Medicine Presentation</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6 flex-grow">Cinematic healthcare documentation highlighting leadership in CRM care and innovation in T2D, CKD & HF.</p>
+                    <div class="mt-auto">
+                        <button onclick="event.stopPropagation(); openCRMModal()" class="w-full py-3 bg-[#FF3B30]/10 border border-[#FF3B30]/20 hover:bg-[#FF3B30]/20 text-[#FF3B30] rounded-xl font-bold text-sm transition-all shadow-sm hover:shadow-md mb-4">View Documentation</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Track3D Explainer -->
+            <div class="project-card glass-panel rounded-3xl overflow-hidden card-hover flex flex-col group" data-category="motion">
+                <div onclick="openVideoModal('Images/Video Production Assignment.mp4')" class="h-64 overflow-hidden relative cursor-pointer group/video">
+                    <img src="Images/track3d_thumb.png" alt="Track3D Explainer" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover/video:bg-black/40 transition-colors"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover/video:opacity-100 transition-opacity duration-300">
+                        <div class="w-20 h-20 bg-[#FF3B30] rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(255,59,48,0.6)] transform scale-90 group-hover/video:scale-100 transition-transform duration-300">
+                            <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-6">
+                        <span class="px-3 py-1 bg-[#FF3B30] text-white text-[10px] font-black uppercase tracking-widest rounded-md">Motion Graphics</span>
+                    </div>
+                </div>
+                <div class="p-8 flex-grow flex flex-col">
+                    <h3 class="text-2xl font-bold text-white mb-3">Track3D Explainer Video</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6 flex-grow">Modern cinematic motion graphics for a reality intelligence platform with kinetic typography.</p>
+                    <div class="mt-auto">
+                        <button onclick="openTrack3DModal()" class="w-full py-3 bg-[#FF3B30]/10 border border-[#FF3B30]/20 hover:bg-[#FF3B30]/20 text-[#FF3B30] rounded-xl font-bold text-sm transition-all mb-4">View Documentation</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project: Infomercial-style Animation -->
+            <div onclick="openVideoModal('Images/crm_medicine_animation.mp4')" class="project-card glass-panel rounded-3xl overflow-hidden card-hover flex flex-col group cursor-pointer" data-category="healthcare motion">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="Images/crm_presentation.png" alt="Infomercial-style animation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover:bg-black/40 transition-colors"></div>
+                    <!-- Play Button Overlay -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="w-20 h-20 bg-[#FF3B30] rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(255,59,48,0.6)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                            <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-6">
+                        <span class="px-3 py-1 bg-[#FF3B30] text-white text-[10px] font-black uppercase tracking-widest rounded-md">Healthcare</span>
+                    </div>
+                </div>
+                <div class="p-8 flex-grow flex flex-col">
+                    <h3 class="text-2xl font-bold text-white mb-3">Infomercial-style animation</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6 flex-grow">An engaging, high-impact infomercial-style animation presenting medical solutions with modern visual aesthetics.</p>
+                    <div class="mt-auto flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">After Effects</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">Infomercial</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project: Zero Trust Security -->
+            <div onclick="openVideoModal('Images/zero_trust_security.mp4')" class="project-card glass-panel rounded-3xl overflow-hidden card-hover flex flex-col group cursor-pointer" data-category="digital motion">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="Images/zero_trust_security_thumb.jpg" alt="Zero Trust Security" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover:bg-black/40 transition-colors"></div>
+                    <!-- Play Button Overlay -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="w-20 h-20 bg-[#FF3B30] rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(255,59,48,0.6)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                            <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-6">
+                        <span class="px-3 py-1 bg-[#FF3B30] text-white text-[10px] font-black uppercase tracking-widest rounded-md">Digital & Security</span>
+                    </div>
+                </div>
+                <div class="p-8 flex-grow flex flex-col">
+                    <h3 class="text-2xl font-bold text-white mb-3">Zero Trust Security</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6 flex-grow">A high-fidelity conceptual animation illustrating the principles of Zero Trust architecture and explicit verification.</p>
+                    <div class="mt-auto flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">After Effects</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">Security</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project: Safe Touch vs Unsafe Touch -->
+            <div onclick="openVideoModal('Images/safe_touch_unsafe_touch.mp4')" class="project-card glass-panel rounded-3xl overflow-hidden card-hover flex flex-col group cursor-pointer" data-category="healthcare motion">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="Images/safe_touch_unsafe_touch_thumb.jpg" alt="Safe Touch vs Unsafe Touch" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover:bg-black/40 transition-colors"></div>
+                    <!-- Play Button Overlay -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="w-20 h-20 bg-[#FF3B30] rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(255,59,48,0.6)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                            <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-6">
+                        <span class="px-3 py-1 bg-[#FF3B30] text-white text-[10px] font-black uppercase tracking-widest rounded-md">Healthcare</span>
+                    </div>
+                </div>
+                <div class="p-8 flex-grow flex flex-col">
+                    <h3 class="text-2xl font-bold text-white mb-3">Safe Touch vs Unsafe Touch</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6 flex-grow">An educational child safety animation explaining the difference between comfortable and uncomfortable boundaries.</p>
+                    <div class="mt-auto flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">After Effects</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">Educational</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project: Money Power Season 2 Episode 3 -->
+            <div onclick="openVideoModal('Images/money_power_s2_e3.mp4')" class="project-card glass-panel rounded-3xl overflow-hidden card-hover flex flex-col group cursor-pointer" data-category="motion presentation">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="Images/money_power_s2_e3_thumb.jpg" alt="Money Power Season 2 Episode 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent group-hover:bg-black/40 transition-colors"></div>
+                    <!-- Play Button Overlay -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="w-20 h-20 bg-[#FF3B30] rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(255,59,48,0.6)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                            <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-6">
+                        <span class="px-3 py-1 bg-[#FF3B30] text-white text-[10px] font-black uppercase tracking-widest rounded-md">Fintech & Corporate</span>
+                    </div>
+                </div>
+                <div class="p-8 flex-grow flex flex-col">
+                    <h3 class="text-2xl font-bold text-white mb-3">Money Power Season 2 Episode 3</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6 flex-grow">A professional corporate video explainer highlighting capital innovation and wealth building strategies.</p>
+                    <div class="mt-auto flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">After Effects</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">Corporate</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: Apollo Health Series -->
+            <div class="project-card glass-panel rounded-3xl overflow-hidden card-hover flex flex-col group" data-category="healthcare motion">
+                <div class="h-64 bg-[#0F1115] flex items-center justify-center relative">
+                    <iframe class="w-full h-full" src="https://www.behance.net/embed/project/127595165?ipt=1" allowfullscreen lazyload frameborder="0" allow="clipboard-write"></iframe>
+                    <div class="absolute bottom-6 left-6 pointer-events-none">
+                        <span class="px-3 py-1 bg-[#FF3B30] text-white text-[10px] font-black uppercase tracking-widest rounded-md">Healthcare</span>
+                    </div>
+                </div>
+                <div class="p-8 flex-grow flex flex-col">
+                    <h3 class="text-2xl font-bold text-white mb-3">Apollo Health Series</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6 flex-grow">Educational motion graphic shorts: IVF Success Rates, Menopause Awareness, and Yoga Benefits.</p>
+                    <div class="mt-auto flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">After Effects</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">Patient Ed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: Googlified Decks -->
+            <div class="project-card glass-panel rounded-3xl overflow-hidden card-hover flex flex-col group" data-category="presentation">
+                <div class="h-64 bg-[#0F1115] flex items-center justify-center relative">
+                    <iframe class="w-full h-full" src="https://drive.google.com/file/d/11Wj8SP60E5S0ND9gHGSyQohj3J8nkkPz/preview" allowfullscreen lazyload frameborder="0"></iframe>
+                    <div class="absolute bottom-6 left-6 pointer-events-none">
+                        <span class="px-3 py-1 bg-[#FF3B30] text-white text-[10px] font-black uppercase tracking-widest rounded-md">Presentation</span>
+                    </div>
+                </div>
+                <div class="p-8 flex-grow flex flex-col">
+                    <h3 class="text-2xl font-bold text-white mb-3">Googlified Decks</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6 flex-grow">C-level presentation redesigns for global firms including Macy's, Vodafone, and GSK.</p>
+                    <div class="mt-auto flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">Google Slides</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">Strategy</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5: Doritos & Apollo -->
+            <div class="project-card glass-panel rounded-3xl overflow-hidden card-hover flex flex-col group" data-category="digital">
+                <div class="h-64 bg-[#0F1115] flex items-center justify-center relative">
+                    <iframe class="w-full h-full" src="https://www.behance.net/embed/project/127594353?ipt=1" allowfullscreen lazyload frameborder="0" allow="clipboard-write"></iframe>
+                    <div class="absolute bottom-6 left-6 pointer-events-none">
+                        <span class="px-3 py-1 bg-[#FF3B30] text-white text-[10px] font-black uppercase tracking-widest rounded-md">Digital & AI</span>
+                    </div>
+                </div>
+                <div class="p-8 flex-grow flex flex-col">
+                    <h3 class="text-2xl font-bold text-white mb-3">Doritos & Apollo</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6 flex-grow">Creative campaign assets for Doritos Amazing Offers and regional Apollo Diagnostics launches.</p>
+                    <div class="mt-auto flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">Photoshop</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">Branding</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 6: Cognizant Technology Solutions Corporation -->
+            <div class="project-card glass-panel rounded-3xl overflow-hidden card-hover flex flex-col group" data-category="presentation">
+                <div class="h-64 bg-[#0F1115] flex items-center justify-center relative">
+                    <iframe class="w-full h-full" src="https://drive.google.com/file/d/1eXvjffyfHFOj-Mzamh0gAhqvaw13A_-G/preview" allow="autoplay" frameborder="0" allowfullscreen></iframe>
+                    <div class="absolute bottom-6 left-6 pointer-events-none">
+                        <span class="px-3 py-1 bg-[#FF3B30] text-white text-[10px] font-black uppercase tracking-widest rounded-md">Presentation</span>
+                    </div>
+                </div>
+                <div class="p-8 flex-grow flex flex-col">
+                    <h3 class="text-2xl font-bold text-white mb-3">Cognizant Technology Solutions Corporation</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6 flex-grow">PowerPoint presentations (PPTs), Product demonstration videos, and Animated GIFs.</p>
+                    <div class="mt-auto flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">Presentations</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">Animations</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 7: Next Education -->
+            <div class="project-card glass-panel rounded-3xl overflow-hidden card-hover flex flex-col group" data-category="motion">
+                <div class="h-64 bg-[#0F1115] flex items-center justify-center relative">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/dkAe4DjHwMM?si=fA03AH0aOPX15VGl&rel=0" title="Next Education Animation Project" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <div class="absolute bottom-6 left-6 pointer-events-none">
+                        <span class="px-3 py-1 bg-[#FF3B30] text-white text-[10px] font-black uppercase tracking-widest rounded-md">Motion Graphics</span>
+                    </div>
+                </div>
+                <div class="p-8 flex-grow flex flex-col">
+                    <h3 class="text-2xl font-bold text-white mb-3">Next Education</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-6 flex-grow">Comprehensive e-learning animation projects with perfectly synced AV educational content.</p>
+                    <div class="mt-auto flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">After Effects</span>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 text-neutral-400 text-[10px] rounded-md font-semibold">EdTech</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals would go here with same dark theme adjustments -->
+
+    </main>
+
+    <footer class="bg-[#0A0A0A] text-neutral-400 py-24 border-t border-white/5 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-12">
+                <div class="text-center md:text-left">
+                    <div class="font-extrabold text-2xl tracking-tighter text-white mb-2">
+                        PRASHANTH<span class="text-[#FF3B30]">.</span>
+                    </div>
+                    <p class="text-sm font-light text-neutral-500">Senior Visual Designer | Motion & AI Specialist</p>
+                </div>
+                
+                <div class="flex gap-8 text-sm font-medium">
+                    <a href="index.html" class="hover:text-[#FF3B30] transition-colors">Overview</a>
+                    <a href="index.html#experience" class="hover:text-[#FF3B30] transition-colors">Experience</a>
+                    <a href="mailto:lakkamprashanth7032@gmail.com" class="hover:text-[#FF3B30] transition-colors">Contact</a>
+                </div>
+
+                <div class="text-center md:text-right">
+                    <p class="text-xs text-neutral-600 mb-1">© 2024 Prashanth Lakkam</p>
+                    <p class="text-[10px] text-neutral-700 uppercase tracking-[0.2em] font-bold">Ambient Dark Theme & Noise Texture</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+            // Custom Cursor Logic
+            const cursor = document.querySelector('.custom-cursor');
+            const follower = document.querySelector('.custom-cursor-follower');
+            
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                
+                setTimeout(() => {
+                    follower.style.left = e.clientX + 'px';
+                    follower.style.top = e.clientY + 'px';
+                }, 50);
+            });
+
+            document.querySelectorAll('a, button, .project-card').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    follower.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                    follower.style.backgroundColor = 'rgba(255, 59, 48, 0.1)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    follower.style.transform = 'translate(-50%, -50%) scale(1)';
+                    follower.style.backgroundColor = 'transparent';
+                });
+            });
+
+            // Reveal Animation on Scroll
+            const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // Filtering Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    const categories = card.getAttribute('data-category');
+                    if (filter === 'all' || categories.includes(filter)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Modal Logic
+        function openCRMModal() {
+            document.getElementById('crm-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCRMModal() {
+            document.getElementById('crm-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openTrack3DModal() {
+            document.getElementById('track3d-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeTrack3DModal() {
+            document.getElementById('track3d-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Video Modal Logic
+        function openVideoModal(src) {
+            const m = document.getElementById('video-modal');
+            const v = document.getElementById('modal-video');
+            const s = document.getElementById('video-source');
+            s.src = src;
+            v.load();
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            v.play();
+            document.body.style.overflow = 'hidden';
+        }
+        function closeVideoModal() {
+            const m = document.getElementById('video-modal');
+            const v = document.getElementById('modal-video');
+            v.pause();
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        
+    </script>
+    <!-- Video Modal -->
+    <div id="video-modal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-md" onclick="closeVideoModal()"></div>
+        <div class="w-full max-w-5xl aspect-video relative z-10 rounded-2xl overflow-hidden shadow-2xl border border-white/10 animate-in fade-in zoom-in duration-300">
+            <button onclick="closeVideoModal()" class="absolute top-6 right-6 w-10 h-10 flex items-center justify-center bg-black/50 hover:bg-black/80 text-[#0F172A] rounded-full transition-colors z-20">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <video id="modal-video" controls class="w-full h-full object-contain bg-black">
+                <source id="video-source" src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+</body>
+</html>
