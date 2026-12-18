@@ -1,4 +1,7 @@
-# PRASHANTH LAKKAM
+<p align="center">
+  <img src="PL Visuals Creative Studio Banner.png" width="100%" alt="PL VISUALS Banner">
+</p> PRASHANTH LAKKAM
+
 ### PL VISUALS | Senior Graphic Designer & Motion Graphics Artist
 
 Creative professional focused on visual communication, motion graphics, video editing and digital experiences.
