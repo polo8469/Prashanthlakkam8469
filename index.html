@@ -369,6 +369,23 @@
         #portfolio-detail {
             animation: portfolioDetailIn 320ms ease both;
         }
+        [data-dropdown-menu] {
+            transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+        }
+        [data-dropdown-menu][hidden] {
+            display: none;
+        }
+        [data-dropdown-menu].dropdown-closing,
+        [data-dropdown-menu]:not(.dropdown-open) {
+            opacity: 0;
+            transform: translateY(-8px);
+            visibility: hidden;
+        }
+        [data-dropdown-menu].dropdown-open {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
         @keyframes portfolioDetailIn {
             from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
@@ -474,8 +491,9 @@
                 </div>
 
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-[#6B7280] hover:text-[#0F172A] focus:outline-none"
-                        aria-label="Toggle Navigation">
+                    <button id="mobile-menu-btn" data-dropdown-trigger="mobile-menu"
+                        class="text-[#6B7280] hover:text-[#0F172A] focus:outline-none"
+                        aria-label="Toggle Navigation" aria-controls="mobile-menu" aria-expanded="false">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                             xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -486,8 +504,8 @@
             </div>
         </div>
 
-        <div id="mobile-menu"
-            class="hidden md:hidden absolute w-full bg-white border-b border-black/5 shadow-xl z-50">
+        <div id="mobile-menu" data-dropdown-menu="mobile-menu"
+            class="md:hidden absolute w-full bg-white border-b border-black/5 shadow-xl z-50" hidden>
             <div class="px-4 pt-2 pb-4 space-y-2">
                 <a href="#about"
                     class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">About</a>
@@ -1682,6 +1700,7 @@
         </svg>
     </button>
 
+    <script src="dropdown.js" defer></script>
     <script>
         function openCRMModal() {
             const m = document.getElementById('crm-modal');
@@ -1810,9 +1829,6 @@
                     }
                 });
             });
-
-            const mb = document.getElementById('mobile-menu-btn'), m = document.getElementById('mobile-menu');
-            if (mb && m) { mb.addEventListener('click', () => m.classList.toggle('hidden')); document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => m.classList.add('hidden'))); }
 
             const portfolioFolders = {
                 presentation: {
