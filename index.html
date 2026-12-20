@@ -221,13 +221,84 @@
         }
         .profile-img-container {
             width: 260px;
-            height: 320px;
+            height: 260px;
             min-width: 260px;
-            border-radius: 24px;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
             border: 1px solid rgba(15, 23, 42, 0.08);
-            object-position: center top;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+        }
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 18%;
         }
         .project-card-hidden { display: none !important; }
+        .portfolio-folder-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .portfolio-folder {
+            min-height: 150px;
+            border: 1px solid rgba(15, 23, 42, 0.07);
+            border-radius: 16px;
+            background: #F3F5F7;
+            color: #0F172A;
+            padding: 24px 20px 18px;
+            text-align: left;
+            transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+        }
+        .portfolio-folder:hover,
+        .portfolio-folder:focus-visible {
+            transform: translateY(-4px);
+            background: #EEF1F5;
+            border-color: rgba(255, 59, 48, 0.35);
+            box-shadow: 0 16px 35px rgba(15, 23, 42, 0.10);
+            outline: none;
+        }
+        .portfolio-folder-icon {
+            width: 62px;
+            height: 48px;
+            transition: transform 220ms ease;
+        }
+        .portfolio-folder:hover .portfolio-folder-icon,
+        .portfolio-folder:focus-visible .portfolio-folder-icon {
+            transform: translateY(-3px) scale(1.03);
+        }
+        .portfolio-gallery-card {
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 16px;
+            background: #FFFFFF;
+            overflow: hidden;
+            transition: transform 220ms ease, box-shadow 220ms ease;
+        }
+        .portfolio-gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 35px rgba(15, 23, 42, 0.10);
+        }
+        #portfolio-detail {
+            animation: portfolioDetailIn 320ms ease both;
+        }
+        @keyframes portfolioDetailIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 1024px) {
+            .portfolio-folder-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 640px) {
+            .portfolio-folder-grid {
+                grid-template-columns: 1fr;
+            }
+            .portfolio-folder {
+                min-height: 132px;
+            }
+        }
         .filter-button.active {
             background: #0f172a;
             color: #ffffff;
@@ -236,7 +307,7 @@
         @media (max-width: 1024px) {
             .profile-img-container {
                 width: 220px;
-                height: 280px;
+                height: 220px;
                 min-width: 220px;
             }
         }
@@ -247,7 +318,7 @@
             body { cursor: auto !important; }
             .profile-img-container {
                 width: 190px;
-                height: 238px;
+                height: 190px;
                 min-width: 190px;
             }
         }
@@ -513,7 +584,67 @@
                 </p>
             </div>
 
-            <div class="flex flex-wrap justify-center gap-3 mb-10" aria-label="Filter portfolio projects">
+            <div id="portfolio-folder-grid" class="portfolio-folder-grid mb-4" aria-label="Portfolio folders">
+                <button type="button" class="portfolio-folder" data-folder="presentation" aria-label="Open 01 Presentation Design folder">
+                    <div class="flex items-start justify-between">
+                        <svg class="portfolio-folder-icon" viewBox="0 0 72 54" aria-hidden="true">
+                            <path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7v25c0 4-3 7-7 7H11c-4 0-7-3-7-7V14z" fill="#CBD3DD"/>
+                            <path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7H4v-8z" fill="#DDE3EA"/>
+                            <path d="M11 21h50c4 0 7 3 7 7v19c0 4-3 7-7 7H11c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#E9EDF2"/>
+                        </svg>
+                        <span class="text-[#94A3B8] text-xl" aria-hidden="true">⋮</span>
+                    </div>
+                    <h3 class="mt-5 font-bold text-base leading-snug">01 - Presentation Design</h3>
+                </button>
+                <button type="button" class="portfolio-folder" data-folder="graphic" aria-label="Open 02 Graphic Design folder">
+                    <div class="flex items-start justify-between">
+                        <svg class="portfolio-folder-icon" viewBox="0 0 72 54" aria-hidden="true"><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7v25c0 4-3 7-7 7H11c-4 0-7-3-7-7V14z" fill="#CBD3DD"/><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7H4v-8z" fill="#DDE3EA"/><path d="M11 21h50c4 0 7 3 7 7v19c0 4-3 7-7 7H11c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#E9EDF2"/></svg>
+                        <span class="text-[#94A3B8] text-xl" aria-hidden="true">⋮</span>
+                    </div>
+                    <h3 class="mt-5 font-bold text-base leading-snug">02 - Graphic Design</h3>
+                </button>
+                <button type="button" class="portfolio-folder" data-folder="motion" aria-label="Open 03 Motion Graphics and Video Editing folder">
+                    <div class="flex items-start justify-between">
+                        <svg class="portfolio-folder-icon" viewBox="0 0 72 54" aria-hidden="true"><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7v25c0 4-3 7-7 7H11c-4 0-7-3-7-7V14z" fill="#CBD3DD"/><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7H4v-8z" fill="#DDE3EA"/><path d="M11 21h50c4 0 7 3 7 7v19c0 4-3 7-7 7H11c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#E9EDF2"/></svg>
+                        <span class="text-[#94A3B8] text-xl" aria-hidden="true">⋮</span>
+                    </div>
+                    <h3 class="mt-5 font-bold text-base leading-snug">03 - Motion Graphics &amp; Video Editing</h3>
+                </button>
+                <button type="button" class="portfolio-folder" data-folder="healthcare" aria-label="Open 04 Healthcare Campaigns folder">
+                    <div class="flex items-start justify-between">
+                        <svg class="portfolio-folder-icon" viewBox="0 0 72 54" aria-hidden="true"><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7v25c0 4-3 7-7 7H11c-4 0-7-3-7-7V14z" fill="#CBD3DD"/><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7H4v-8z" fill="#DDE3EA"/><path d="M11 21h50c4 0 7 3 7 7v19c0 4-3 7-7 7H11c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#E9EDF2"/></svg>
+                        <span class="text-[#94A3B8] text-xl" aria-hidden="true">⋮</span>
+                    </div>
+                    <h3 class="mt-5 font-bold text-base leading-snug">04 - Healthcare Campaigns</h3>
+                </button>
+                <button type="button" class="portfolio-folder" data-folder="ai" aria-label="Open 05 AI Creative Work folder">
+                    <div class="flex items-start justify-between">
+                        <svg class="portfolio-folder-icon" viewBox="0 0 72 54" aria-hidden="true"><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7v25c0 4-3 7-7 7H11c-4 0-7-3-7-7V14z" fill="#CBD3DD"/><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7H4v-8z" fill="#DDE3EA"/><path d="M11 21h50c4 0 7 3 7 7v19c0 4-3 7-7 7H11c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#E9EDF2"/></svg>
+                        <span class="text-[#94A3B8] text-xl" aria-hidden="true">⋮</span>
+                    </div>
+                    <h3 class="mt-5 font-bold text-base leading-snug">05 - AI Creative Work</h3>
+                </button>
+                <button type="button" class="portfolio-folder" data-folder="resume" aria-label="Open 06 Resume folder">
+                    <div class="flex items-start justify-between">
+                        <svg class="portfolio-folder-icon" viewBox="0 0 72 54" aria-hidden="true"><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7v25c0 4-3 7-7 7H11c-4 0-7-3-7-7V14z" fill="#CBD3DD"/><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7H4v-8z" fill="#DDE3EA"/><path d="M11 21h50c4 0 7 3 7 7v19c0 4-3 7-7 7H11c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#E9EDF2"/></svg>
+                        <span class="text-[#94A3B8] text-xl" aria-hidden="true">⋮</span>
+                    </div>
+                    <h3 class="mt-5 font-bold text-base leading-snug">06 - Resume</h3>
+                </button>
+            </div>
+
+            <div id="portfolio-detail" class="hidden" aria-live="polite">
+                <button type="button" id="portfolio-back" class="mb-8 inline-flex items-center gap-2 text-sm font-bold text-[#334155] hover:text-[#FF3B30] transition-colors">
+                    <span aria-hidden="true">←</span> Back to folders
+                </button>
+                <div class="mb-8">
+                    <p id="portfolio-detail-kicker" class="text-xs font-bold uppercase tracking-[0.28em] text-[#FF3B30] mb-3"></p>
+                    <h3 id="portfolio-detail-title" class="text-3xl md:text-4xl font-bold text-[#0F172A]"></h3>
+                </div>
+                <div id="portfolio-gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+            </div>
+
+            <div class="hidden" aria-label="Filter portfolio projects">
                 <button type="button" class="filter-button active px-5 py-2.5 rounded-full border border-black/10 text-sm font-bold transition-colors" data-filter="all">All Work</button>
                 <button type="button" class="filter-button px-5 py-2.5 rounded-full border border-black/10 text-sm font-bold transition-colors" data-filter="motion">Motion</button>
                 <button type="button" class="filter-button px-5 py-2.5 rounded-full border border-black/10 text-sm font-bold transition-colors" data-filter="presentation">Presentations</button>
@@ -521,7 +652,7 @@
                 <button type="button" class="filter-button px-5 py-2.5 rounded-full border border-black/10 text-sm font-bold transition-colors" data-filter="digital">Digital</button>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div id="legacy-project-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- CRM Medicine Presentation Card -->
                 <div data-category="healthcare presentation" onclick="window.open('Images/A New Dawn in Medicine.pdf', '_blank')" class="project-card glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
                     <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden">
@@ -1363,7 +1494,9 @@
                 <h2 class="text-3xl md:text-5xl font-bold">Let’s create something clear, memorable and effective.</h2>
             </div>
             <div class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
-                <a href="mailto:lakkamprashanth7032@gmail.com" class="px-7 py-4 rounded-xl bg-[#FF3B30] text-white font-bold text-center hover:bg-white hover:text-[#0F172A] transition-colors">Email Me</a>
+                <a href="mailto:lakkamprashanth7032@gmail.com"
+                    class="px-7 py-4 rounded-xl bg-[#FF3B30] text-white font-bold text-center hover:bg-white hover:text-[#0F172A] transition-colors"
+                    aria-label="Email Prashanth Lakkam at lakkamprashanth7032@gmail.com">Email Me</a>
                 <a href="tel:+919963637745" class="px-7 py-4 rounded-xl border border-white/20 font-bold text-center hover:border-[#FF3B30] hover:text-[#FF3B30] transition-colors">Call +91 99636 37745</a>
             </div>
         </div>
@@ -1575,6 +1708,104 @@
 
             const mb = document.getElementById('mobile-menu-btn'), m = document.getElementById('mobile-menu');
             if (mb && m) { mb.addEventListener('click', () => m.classList.toggle('hidden')); document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => m.classList.add('hidden'))); }
+
+            const portfolioFolders = {
+                presentation: {
+                    title: 'Presentation Design',
+                    kicker: 'Corporate decks · PowerPoint · Infographics',
+                    projects: [
+                        { title: 'A New Dawn in Medicine', description: 'Corporate healthcare presentation with structured layouts and information design.', image: 'Images/crm_dawn_thumb.png', href: 'Images/A New Dawn in Medicine.pdf', action: 'View Presentation', target: '_blank' },
+                        { title: 'Corporate Presentation Design', description: 'Professional presentation design for structured business communication and visual narratives.', image: 'Images/crm_presentation.png', href: 'Images/crm_presentation.png', action: 'View Artwork', target: '_blank' }
+                    ]
+                },
+                graphic: {
+                    title: 'Graphic Design',
+                    kicker: 'Branding · Social · Marketing creatives',
+                    projects: [
+                        { title: 'Aspiration', description: 'Brand communication and visual creative asset development.', image: 'Images/ai_branding.png', href: 'Images/ai_branding.png', action: 'View Artwork', target: '_blank' },
+                        { title: 'Dr. Reddy’s Laboratories', description: 'Existing brand artwork and healthcare visual asset.', image: "Images/Dr._Reddy's_Laboratories_logo.svg.png", href: "Images/Dr._Reddy's_Laboratories_logo.svg.png", action: 'View Asset', target: '_blank' }
+                    ]
+                },
+                motion: {
+                    title: 'Motion Graphics & Video Editing',
+                    kicker: 'Explainers · Product videos · Promotional work',
+                    projects: [
+                        { title: 'Track3D – Reality Intelligence Explainer', description: 'Motion graphics and visual storytelling for a construction intelligence platform.', image: 'Images/track3d_thumb.png', action: 'View Details', modal: 'track3d' },
+                        { title: 'Zero Trust Security', description: 'Motion design illustrating Zero Trust architecture and verification concepts.', image: 'Images/zero_trust_security_thumb.jpg', video: 'Images/zero_trust_security.mp4', action: 'Play Video' },
+                        { title: 'CRM Medicine Animation', description: 'Motion graphic and infomercial-style healthcare communication.', image: 'Images/crm_presentation.png', video: 'Images/crm_medicine_animation.mp4', action: 'Play Video' }
+                    ]
+                },
+                healthcare: {
+                    title: 'Healthcare Campaigns',
+                    kicker: 'Awareness · Medical communication · Campaign creatives',
+                    projects: [
+                        { title: 'A New Dawn in Medicine', description: 'Corporate healthcare presentation with a structured visual narrative.', image: 'Images/crm_dawn_thumb.png', href: 'Images/A New Dawn in Medicine.pdf', action: 'View Presentation', target: '_blank' },
+                        { title: 'Safe Touch vs Unsafe Touch', description: 'Educational child safety communication artwork.', image: 'Images/safe_touch_unsafe_touch_thumb.jpg', href: 'Images/safe_touch_unsafe_touch_thumb.jpg', action: 'View Artwork', target: '_blank' },
+                        { title: 'Healthcare Campaign Communications', description: 'Existing healthcare awareness and campaign visual assets.', image: 'Images/crm_presentation.png', href: 'Images/crm_presentation.png', action: 'View Artwork', target: '_blank' }
+                    ]
+                },
+                ai: {
+                    title: 'AI Creative Work',
+                    kicker: 'AI-assisted visuals · Image generation · Video experiments',
+                    projects: [
+                        { title: 'AI Creative Brand Asset', description: 'Existing AI-assisted branding and visual concept artwork.', image: 'Images/ai_branding.png', href: 'Images/ai_branding.png', action: 'View Artwork', target: '_blank' },
+                        { title: 'Google Agentspace – Project Sizzle Reel', description: 'Approved thumbnail or video preview is still required from the client.', image: null, action: 'Assets Pending' }
+                    ]
+                },
+                resume: {
+                    title: 'Resume',
+                    kicker: 'Professional profile · 2026',
+                    projects: [
+                        { title: 'Prashanth Lakkam – Senior Graphic Designer', description: 'Latest professional resume covering experience, software, tools and education.', image: 'Images/Resume_Page1.jpg', href: 'Images/Prashanth-Lakkam-Senior-Graphic-Designer-Resume-2026.pdf', action: 'Download Resume', target: '_blank', download: 'Prashanth-Lakkam-Senior-Graphic-Designer-Resume-2026.pdf' }
+                    ]
+                }
+            };
+
+            const folderGrid = document.getElementById('portfolio-folder-grid');
+            const portfolioDetail = document.getElementById('portfolio-detail');
+            const portfolioGallery = document.getElementById('portfolio-gallery');
+            const portfolioDetailTitle = document.getElementById('portfolio-detail-title');
+            const portfolioDetailKicker = document.getElementById('portfolio-detail-kicker');
+
+            function openPortfolioFolder(key) {
+                const folder = portfolioFolders[key];
+                if (!folder) return;
+                folderGrid.classList.add('hidden');
+                portfolioDetail.classList.remove('hidden');
+                portfolioDetailTitle.textContent = folder.title;
+                portfolioDetailKicker.textContent = folder.kicker;
+                portfolioGallery.innerHTML = folder.projects.map(project => {
+                    const imageMarkup = project.image
+                        ? `<img src="${project.image}" alt="${project.title}" class="w-full h-52 object-cover" loading="lazy">`
+                        : `<div class="h-52 bg-[#E9EEF6] flex items-center justify-center px-8 text-center"><span class="text-xs font-bold uppercase tracking-[0.24em] text-[#0F172A]">Assets required</span></div>`;
+                    let actionMarkup = `<span class="inline-block px-4 py-2 rounded-lg bg-[#F3F5F7] text-[#334155] text-xs font-bold">${project.action}</span>`;
+                    if (project.href) {
+                        actionMarkup = `<a href="${project.href}"${project.target ? ` target="${project.target}" rel="noopener noreferrer"` : ''}${project.download ? ` download="${project.download}"` : ''} class="inline-flex px-4 py-2 rounded-lg bg-[#0F172A] text-white text-xs font-bold hover:bg-[#FF3B30] transition-colors">${project.action}</a>`;
+                    } else if (project.video) {
+                        actionMarkup = `<button type="button" data-project-video="${project.video}" class="portfolio-project-action inline-flex px-4 py-2 rounded-lg bg-[#0F172A] text-white text-xs font-bold hover:bg-[#FF3B30] transition-colors">${project.action}</button>`;
+                    } else if (project.modal === 'track3d') {
+                        actionMarkup = `<button type="button" data-project-modal="track3d" class="portfolio-project-action inline-flex px-4 py-2 rounded-lg bg-[#0F172A] text-white text-xs font-bold hover:bg-[#FF3B30] transition-colors">${project.action}</button>`;
+                    }
+                    return `<article class="portfolio-gallery-card"><div class="border-b border-black/5">${imageMarkup}</div><div class="p-6"><h4 class="text-xl font-bold text-[#0F172A] mb-3">${project.title}</h4><p class="text-sm leading-relaxed text-[#334155] mb-5">${project.description}</p>${actionMarkup}</div></article>`;
+                }).join('');
+
+                portfolioGallery.querySelectorAll('[data-project-video]').forEach(button => {
+                    button.addEventListener('click', () => openVideoModal(button.dataset.projectVideo));
+                });
+                portfolioGallery.querySelectorAll('[data-project-modal]').forEach(button => {
+                    button.addEventListener('click', openTrack3DModal);
+                });
+                portfolioDetail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            document.querySelectorAll('.portfolio-folder').forEach(folder => {
+                folder.addEventListener('click', () => openPortfolioFolder(folder.dataset.folder));
+            });
+            document.getElementById('portfolio-back').addEventListener('click', () => {
+                portfolioDetail.classList.add('hidden');
+                folderGrid.classList.remove('hidden');
+                folderGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
 
             const filterButtons = document.querySelectorAll('.filter-button');
             const projectCards = document.querySelectorAll('.project-card');
