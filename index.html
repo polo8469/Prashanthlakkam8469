@@ -453,10 +453,17 @@
                 width: 100%;
             }
             #experience-detail {
-                min-height: 0;
+                min-height: 0 !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
             }
             .experience-content {
                 padding: 28px;
+                height: auto !important;
+                max-height: none !important;
+                min-height: 0 !important;
+                overflow: visible !important;
             }
         }
         @media (max-width: 640px) {
@@ -495,6 +502,19 @@
                 font-size: 0.95rem;
                 line-height: 1.65;
                 gap: 10px;
+                min-height: 0;
+                height: auto;
+                max-height: none;
+                overflow: visible;
+            }
+            .experience-content li:last-child {
+                margin-bottom: 0;
+                padding-bottom: 4px;
+            }
+            .experience-content ul {
+                height: auto;
+                max-height: none;
+                overflow: visible;
             }
             .glass-panel,
             .card-hover,
