@@ -5,7 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="canonical" href="https://prashanthlakkam.live/">
-    <title>Prashanth Lakkam - Interactive Resume & Portfolio</title>
+    <title>Prashanth Lakkam | Senior Graphic Designer & Motion Graphics Artist</title>
+    <meta name="description"
+        content="Portfolio of Prashanth Lakkam, Senior Graphic Designer and Motion Graphics & Video professional in Hyderabad, India.">
+    <meta name="author" content="Prashanth Lakkam">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Prashanth Lakkam | PL VISUALS">
+    <meta property="og:description"
+        content="Senior Graphic Designer & Motion Graphics professional creating digital, print, campaign and presentation experiences.">
+    <meta property="og:url" content="https://prashanthlakkam.live/">
+    <meta property="og:image" content="https://prashanthlakkam.live/Images/Prashanth_PP.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Prashanth Lakkam | PL VISUALS">
+    <meta name="twitter:description"
+        content="Senior Graphic Designer & Motion Graphics professional based in Hyderabad, India.">
+    <meta name="twitter:image" content="https://prashanthlakkam.live/Images/Prashanth_PP.png">
+    <link rel="icon" type="image/png" href="Images/Prashanth_PP.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -199,6 +215,42 @@
         .marquee-ltr {
             animation: marquee-ltr 20s linear infinite;
         }
+
+        .editorial-hero {
+            background: linear-gradient(135deg, #ffffff 0%, #f7f8fa 100%);
+        }
+        .profile-img-container {
+            width: 260px;
+            height: 320px;
+            min-width: 260px;
+            border-radius: 24px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            object-position: center top;
+        }
+        .project-card-hidden { display: none !important; }
+        .filter-button.active {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+        @media (max-width: 1024px) {
+            .profile-img-container {
+                width: 220px;
+                height: 280px;
+                min-width: 220px;
+            }
+        }
+        @media (max-width: 640px) {
+            .custom-cursor,
+            .custom-cursor-follower,
+            .noise { display: none; }
+            body { cursor: auto !important; }
+            .profile-img-container {
+                width: 190px;
+                height: 238px;
+                min-width: 190px;
+            }
+        }
     </style>
 </head>
 
@@ -254,6 +306,8 @@
                         class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Education</a>
                     <a href="#certifications"
                         class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Certifications</a>
+                    <a href="#contact"
+                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Contact</a>
                     
                 </div>
 
@@ -285,6 +339,8 @@
                     class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Education</a>
                 <a href="#certifications"
                     class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Certifications</a>
+                <a href="#contact"
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Contact</a>
             </div>
         </div>
     </nav>
@@ -300,8 +356,9 @@
 
                 <div
                     class="profile-img-container rounded-full overflow-hidden bg-white flex items-center justify-center relative">
-                    <img id="profile-pic" src="https://i.ibb.co/p6m5R3Pc/Whats-App-Image-2024-11-27-at-18-56-52.jpg"
-                        alt="Prashanth Lakkam" class="w-full h-full object-cover"
+                    <img id="profile-pic" src="Images/Prashanth_PP.png"
+                        alt="Portrait of Prashanth Lakkam, Senior Graphic Designer"
+                        class="w-full h-full object-cover"
                         onerror="this.style.display='none'; document.getElementById('profile-fallback').style.display='flex';">
                     <div id="profile-fallback"
                         class="hidden w-full h-full bg-gradient-to-br from-blue-600 to-indigo-700 text-[#0F172A] font-bold text-5xl items-center justify-center">
@@ -312,32 +369,32 @@
                     <div>
                         <div
                             class="inline-block px-4 py-1.5 bg-[#FF3B30]/10 border border-[#FF3B30]/20 text-[#FF3B30] rounded-full text-xs font-bold mb-6 uppercase tracking-widest">
-                            Senior Graphic Designer
+                            PL VISUALS · Hyderabad, India · Immediate Joiner
                         </div>
                         <h1 class="text-5xl md:text-6xl font-extrabold text-[#0F172A] leading-tight tracking-tight mb-3">
                             Prashanth <span class="text-gradient">Lakkam</span></h1>
-                        <h2 class="text-2xl text-[#334155] font-light leading-snug">SENIOR GRAPHIC DESIGNER | MOTION GRAPHICS & VIDEO | HYDERABAD</h2>
+                        <h2 class="text-2xl text-[#334155] font-light leading-snug">Senior Graphic Designer | Motion Graphics &amp; Video</h2>
+                        <p class="mt-3 text-[#FF3B30] font-bold">Designing Visual Experiences That Communicate, Engage &amp; Inspire.</p>
                     </div>
 
                     <p class="text-lg text-[#334155] leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
-                        Senior creative professional with extensive experience in graphic design, motion graphics,
-                        video editing, and visual communication. Creates digital and print creatives, campaign assets,
-                        corporate presentations, explainer videos, and branded content. Combines design fundamentals
-                        with visual storytelling, stakeholder collaboration, and multi-project delivery.
+                        Senior Graphic Designer and Visual Creative Professional with over 10 years of experience in graphic design,
+                        motion graphics, video editing and visual communication. Specialising in digital and print creatives,
+                        campaign assets, corporate presentations, explainer videos and branded content.
                     </p>
 
                     <div class="flex flex-wrap justify-center lg:justify-start gap-5 pt-4">
-                        <a href="mailto:lakkamprashanth7032@gmail.com"
+                        <a href="#portfolio"
                             class="flex items-center gap-2 bg-[#111827] hover:bg-[#FF3B30] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_20px_40px_-12px_rgba(255,59,48,0.4)] hover:shadow-[0_25px_50px_-12px_rgba(255,59,48,0.5)] hover:-translate-y-1">
-                            <span>&#9993;</span> Hire Me
+                            <span>↗</span> View My Work
                         </a>
-                        <a href="Images/Prashanth_Lakkam_Senior_Graphic_Designer_Resume_2026.pdf" download="Prashanth_Lakkam_Senior_Graphic_Designer_Resume_2026.pdf"
+                        <a href="Images/Prashanth-Lakkam-Senior-Graphic-Designer-Resume-2026.pdf" download="Prashanth-Lakkam-Senior-Graphic-Designer-Resume-2026.pdf"
                             class="flex items-center gap-2 glass-panel hover:bg-white border border-black/5 hover:border-[#FF3B30]/50 text-[#0F172A] px-8 py-4 rounded-xl font-bold transition-all hover:-translate-y-1 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)]">
                             <span class="text-[#FF3B30]">⬇</span> Download Resume
                         </a>
-                        <a href="#certifications"
+                        <a href="#contact"
                             class="flex items-center gap-2 glass-panel hover:bg-white border border-black/5 hover:border-[#FF3B30]/50 text-[#0F172A] px-8 py-4 rounded-xl font-bold transition-all hover:-translate-y-1 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)]">
-                            <span class="text-[#FF3B30]">&#127894;</span> Certifications
+                            <span class="text-[#FF3B30]">&#9993;</span> Contact Me
                         </a>
                         <div
                             class="flex items-center gap-3 px-6 py-4 text-[#6B7280] font-medium glass-panel rounded-xl border border-black/5 hover:bg-white transition-colors cursor-default">
@@ -388,6 +445,43 @@
             </div>
         </section>
 
+        <section class="pt-8 relative" aria-labelledby="about-heading">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-10 text-center">
+                    <p class="text-xs font-bold uppercase tracking-[0.35em] text-[#FF3B30] mb-4">About Me</p>
+                    <h2 id="about-heading" class="text-4xl md:text-5xl font-bold text-[#0F172A]">Creative clarity across every medium.</h2>
+                </div>
+                <p class="text-lg md:text-xl text-[#334155] leading-relaxed text-center max-w-4xl mx-auto mb-12">
+                    A senior creative professional with 10+ years of experience delivering visual communication for
+                    healthcare, technology and corporate audiences. My work combines graphic design and branding,
+                    motion graphics and 2D animation, video editing and visual storytelling with clear, structured
+                    presentation design.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="glass-panel rounded-2xl p-6 border border-black/5">
+                        <span class="text-[#FF3B30] text-sm font-bold">01</span>
+                        <h3 class="text-lg font-bold text-[#0F172A] mt-3">Brand &amp; Digital</h3>
+                        <p class="text-sm text-[#334155] mt-2">Graphic design, branding and digital campaign creatives.</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-6 border border-black/5">
+                        <span class="text-[#FF3B30] text-sm font-bold">02</span>
+                        <h3 class="text-lg font-bold text-[#0F172A] mt-3">Motion &amp; Video</h3>
+                        <p class="text-sm text-[#334155] mt-2">2D animation, motion graphics and visual storytelling.</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-6 border border-black/5">
+                        <span class="text-[#FF3B30] text-sm font-bold">03</span>
+                        <h3 class="text-lg font-bold text-[#0F172A] mt-3">Presentations</h3>
+                        <p class="text-sm text-[#334155] mt-2">Corporate decks, infographics and healthcare communications.</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-6 border border-black/5">
+                        <span class="text-[#FF3B30] text-sm font-bold">04</span>
+                        <h3 class="text-lg font-bold text-[#0F172A] mt-3">AI Creative</h3>
+                        <p class="text-sm text-[#334155] mt-2">AI-assisted image, video and creative workflow production.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Clients Section -->
         <section class="py-12 border-y border-white/5 mb-16 overflow-hidden bg-[#F8F9FA] rounded-3xl reveal">
             <div class="max-w-6xl mx-auto px-4 mb-8 text-center">
@@ -419,9 +513,17 @@
                 </p>
             </div>
 
+            <div class="flex flex-wrap justify-center gap-3 mb-10" aria-label="Filter portfolio projects">
+                <button type="button" class="filter-button active px-5 py-2.5 rounded-full border border-black/10 text-sm font-bold transition-colors" data-filter="all">All Work</button>
+                <button type="button" class="filter-button px-5 py-2.5 rounded-full border border-black/10 text-sm font-bold transition-colors" data-filter="motion">Motion</button>
+                <button type="button" class="filter-button px-5 py-2.5 rounded-full border border-black/10 text-sm font-bold transition-colors" data-filter="presentation">Presentations</button>
+                <button type="button" class="filter-button px-5 py-2.5 rounded-full border border-black/10 text-sm font-bold transition-colors" data-filter="healthcare">Healthcare</button>
+                <button type="button" class="filter-button px-5 py-2.5 rounded-full border border-black/10 text-sm font-bold transition-colors" data-filter="digital">Digital</button>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- CRM Medicine Presentation Card -->
-                <div onclick="window.open('Images/A New Dawn in Medicine.pdf', '_blank')" class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
+                <div data-category="healthcare presentation" onclick="window.open('Images/A New Dawn in Medicine.pdf', '_blank')" class="project-card glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
                     <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden">
                         <img src="Images/crm_dawn_thumb.png" alt="CRM Medicine Presentation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
@@ -436,7 +538,7 @@
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
                         <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Healthcare / CRM</div>
-                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">CRM Medicine Presentation</h3>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">A New Dawn in Medicine</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">A cinematic healthcare presentation highlighting leadership in CRM care and innovation in T2D, CKD & HF.</p>
                         <div class="mt-auto flex flex-wrap gap-2 mb-4">
                             <a href="Images/A New Dawn in Medicine.pdf" target="_blank" onclick="event.stopPropagation()" class="px-4 py-2 bg-emerald-600 hover:bg-[#FF3B30] text-white text-xs rounded-lg font-bold transition-colors flex items-center gap-2">
@@ -449,8 +551,8 @@
                 </div>
 
                 <!-- Track3D Explainer Video Card -->
-                <div class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
-                    <div onclick="openVideoModal('Images/Video Production Assignment.mp4')" class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden cursor-pointer group/video">
+                <div data-category="motion" class="project-card glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
+                    <div onclick="openTrack3DModal()" class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden cursor-pointer group/video">
                         <img src="Images/track3d_thumb.png" alt="Track3D Explainer Video" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover/video:bg-black/40 transition-colors"></div>
                         <!-- Play Button Overlay -->
@@ -462,7 +564,7 @@
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
                         <div class="text-[10px] font-bold text-orange-400 uppercase tracking-widest mb-3">Motion Graphics / Reality Intelligence</div>
-                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Track3D Explainer</h3>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Track3D – Reality Intelligence Explainer</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">A modern cinematic explainer video for Track3D's reality intelligence platform, featuring kinetic typography.</p>
                         <div class="mt-auto flex flex-wrap gap-2 mb-4">
                             <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">After Effects</span>
@@ -472,8 +574,27 @@
                     </div>
                 </div>
 
+                <!-- Google Agentspace: asset pending -->
+                <div data-category="motion digital"
+                    class="project-card glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col">
+                    <div class="h-48 border-b border-black/5 bg-[#E9EEF6] flex items-center justify-center">
+                        <div class="text-center px-8">
+                            <span class="block text-xs font-bold uppercase tracking-[0.25em] text-[#0F172A]">Assets required</span>
+                            <span class="block mt-3 text-sm text-[#334155]">Project thumbnail or video preview</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Motion / Product</div>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Google Agentspace – Product Sizzle Reel</h3>
+                        <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">Project details and preview will be added when the approved thumbnail or video is supplied.</p>
+                        <div class="mt-auto flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Assets Pending</span>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Infomercial-style Animation Card -->
-                <div onclick="openVideoModal('Images/crm_medicine_animation.mp4')" class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
+                <div data-category="healthcare motion" onclick="openVideoModal('Images/crm_medicine_animation.mp4')" class="project-card glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
                     <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden">
                         <img src="Images/crm_presentation.png" alt="Infomercial-style animation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
@@ -486,7 +607,7 @@
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
                         <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Healthcare / Animation</div>
-                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Infomercial-style animation</h3>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">AI-Powered Healthcare Platform</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">An engaging, high-impact infomercial-style animation presenting medical solutions with modern visual aesthetics.</p>
                         <div class="mt-auto flex flex-wrap gap-2">
                             <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">After Effects</span>
@@ -496,7 +617,7 @@
                 </div>
 
                 <!-- Zero Trust Security Card -->
-                <div onclick="openVideoModal('Images/zero_trust_security.mp4')" class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
+                <div data-category="motion digital" onclick="openVideoModal('Images/zero_trust_security.mp4')" class="project-card glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
                     <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden">
                         <img src="Images/zero_trust_security_thumb.jpg" alt="Zero Trust Security" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
@@ -519,7 +640,7 @@
                 </div>
 
                 <!-- Safe Touch vs Unsafe Touch Card -->
-                <div onclick="openVideoModal('Images/safe_touch_unsafe_touch.mp4')" class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
+                <div data-category="healthcare motion" class="project-card glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
                     <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden">
                         <img src="Images/safe_touch_unsafe_touch_thumb.jpg" alt="Safe Touch vs Unsafe Touch" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
@@ -532,7 +653,7 @@
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
                         <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Healthcare / Animation</div>
-                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Safe Touch vs Unsafe Touch</h3>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Healthcare Campaigns &amp; Communications</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">An educational child safety animation explaining the difference between comfortable and uncomfortable boundaries.</p>
                         <div class="mt-auto flex flex-wrap gap-2">
                             <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">After Effects</span>
@@ -542,7 +663,7 @@
                 </div>
 
                 <!-- Money Power Season 2 Episode 3 Card -->
-                <div onclick="openVideoModal('Images/money_power_s2_e3.mp4')" class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group cursor-pointer">
+                <div data-category="motion presentation" class="project-card glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
                     <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden">
                         <img src="Images/money_power_s2_e3_thumb.jpg" alt="Money Power Season 2 Episode 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
@@ -555,7 +676,7 @@
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
                         <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Fintech / Animation</div>
-                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Money Power Season 2 Episode 3</h3>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Corporate Presentation Design</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">A professional corporate video explainer highlighting capital innovation and wealth building strategies.</p>
                         <div class="mt-auto flex flex-wrap gap-2">
                             <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">After Effects</span>
@@ -564,8 +685,8 @@
                     </div>
                 </div>
 
-                <div
-                    class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
+                <div data-category="healthcare motion"
+                    class="project-card glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
                     <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-[#F5F7FA]">
                         <iframe class="w-full h-full" src="https://www.behance.net/embed/project/127595165?ipt=1"
                             allowfullscreen lazyload frameborder="0" allow="clipboard-write"></iframe>
@@ -589,8 +710,8 @@
                     </div>
                 </div>
 
-                <div
-                    class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
+                <div data-category="presentation"
+                    class="project-card glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
                     <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-[#F5F7FA]">
                         <iframe class="w-full h-full"
                             src="https://drive.google.com/file/d/11Wj8SP60E5S0ND9gHGSyQohj3J8nkkPz/preview"
@@ -599,7 +720,7 @@
                     <div class="p-8 flex-grow flex flex-col">
                         <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Enterprise /
                             Google SME</div>
-                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Googlified Decks</h3>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Corporate Presentation Design</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">C-level presentation
                             redesigns for global firms including <span class="text-neutral-200">Macy's</span>, <span
                                 class="text-neutral-200">Vodafone</span>, and <span class="text-neutral-200">GSK</span>.
@@ -614,8 +735,8 @@
                     </div>
                 </div>
 
-                <div
-                    class="glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
+                <div data-category="digital"
+                    class="project-card glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
                     <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-[#F5F7FA]">
                         <iframe class="w-full h-full" src="https://www.behance.net/embed/project/127594353?ipt=1"
                             allowfullscreen lazyload frameborder="0" allow="clipboard-write"></iframe>
@@ -623,7 +744,7 @@
                     <div class="p-8 flex-grow flex flex-col">
                         <div class="text-[10px] font-bold text-orange-400 uppercase tracking-widest mb-3">Marketing /
                             Digital</div>
-                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Doritos & Apollo</h3>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Digital Marketing Creatives</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">Creative campaign assets for
                             <span class="text-neutral-200">Doritos Amazing Offers</span> and regional <span
                                 class="text-neutral-200">Apollo Diagnostics</span> launches.</p>
@@ -632,6 +753,24 @@
                                 class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Photoshop</span>
                             <span
                                 class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Branding</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aspiration Brand Creative -->
+                <div data-category="digital"
+                    class="project-card glass-panel border-black/5 rounded-2xl overflow-hidden shadow-xl card-hover flex flex-col group">
+                    <div class="h-48 border-b border-black/5 relative flex-shrink-0 bg-white overflow-hidden">
+                        <img src="Images/ai_branding.png" alt="Aspiration brand and AI creative asset"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Brand / Digital</div>
+                        <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Aspiration</h3>
+                        <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">Brand communication and visual creative asset development.</p>
+                        <div class="mt-auto flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Branding</span>
+                            <span class="px-3 py-1 bg-[#F5F7FA] border border-black/5 text-[#334155] text-[10px] rounded-md font-semibold">Digital</span>
                         </div>
                     </div>
                 </div>
@@ -752,8 +891,16 @@
                         strategic and creative spectrum.</p>
                 </div>
 
-                <p class="sr-only">Core Skills: After Effects, Premiere Pro, Photoshop, Illustrator, Google Slides, AI
-                    Video, Presentation Strategy, Motion Design, UI/UX.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+                    <div class="p-5 rounded-xl border border-black/5 bg-white text-sm font-bold text-[#0F172A]">Graphic Design &amp; Branding</div>
+                    <div class="p-5 rounded-xl border border-black/5 bg-white text-sm font-bold text-[#0F172A]">Motion Graphics &amp; 2D Animation</div>
+                    <div class="p-5 rounded-xl border border-black/5 bg-white text-sm font-bold text-[#0F172A]">Video Editing &amp; Visual Storytelling</div>
+                    <div class="p-5 rounded-xl border border-black/5 bg-white text-sm font-bold text-[#0F172A]">Corporate Presentation Design</div>
+                    <div class="p-5 rounded-xl border border-black/5 bg-white text-sm font-bold text-[#0F172A]">Digital &amp; Social Campaigns</div>
+                    <div class="p-5 rounded-xl border border-black/5 bg-white text-sm font-bold text-[#0F172A]">Infographics &amp; Data Visualization</div>
+                    <div class="p-5 rounded-xl border border-black/5 bg-white text-sm font-bold text-[#0F172A]">Healthcare Communications</div>
+                    <div class="p-5 rounded-xl border border-black/5 bg-white text-sm font-bold text-[#0F172A]">AI-assisted Creative Workflows</div>
+                </div>
 
                 <div class="flex flex-col lg:flex-row items-center gap-16">
                     <div class="w-full lg:w-1/2 flex justify-center">
@@ -779,10 +926,14 @@
                             <h4 class="font-bold text-purple-400 text-lg mb-4 flex items-center gap-2"><span
                                     class="text-2xl">🎯</span> Strategy</h4>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">PowerPoint</div>
                                 <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Google Slides</div>
-                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Gemini / Flow</div>
-                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">ChatGPT / Runway</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Google Gemini</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Google Flow (Veo)</div>
                                 <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Adobe Firefly</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">ChatGPT</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Runway</div>
+                                <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Descript</div>
                                 <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Visual Strategy</div>
                             </div>
                         </div>
@@ -1205,6 +1356,19 @@
         </div>
     </div>
 
+    <section id="contact" class="scroll-mt-32 py-16">
+        <div class="bg-[#0F172A] rounded-3xl px-8 md:px-14 py-14 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.35em] text-[#FF3B30] mb-4">Start a Conversation</p>
+                <h2 class="text-3xl md:text-5xl font-bold">Let’s create something clear, memorable and effective.</h2>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+                <a href="mailto:lakkamprashanth7032@gmail.com" class="px-7 py-4 rounded-xl bg-[#FF3B30] text-white font-bold text-center hover:bg-white hover:text-[#0F172A] transition-colors">Email Me</a>
+                <a href="tel:+919963637745" class="px-7 py-4 rounded-xl border border-white/20 font-bold text-center hover:border-[#FF3B30] hover:text-[#FF3B30] transition-colors">Call +91 99636 37745</a>
+            </div>
+        </div>
+    </section>
+
     <footer class="bg-[#0A0A0A] text-neutral-400 py-24 border-t border-white/5 relative overflow-hidden">
         <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none"></div>
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -1252,7 +1416,7 @@
             </div>
             
             <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-                <p class="text-xs text-neutral-600 font-medium tracking-wide">© 2024 Prashanth Lakkam. All rights reserved.</p>
+                <p class="text-xs text-neutral-600 font-medium tracking-wide">© 2026 Prashanth Lakkam. All rights reserved.</p>
                 <div class="flex items-center gap-6">
                     <span class="text-[10px] text-neutral-700 uppercase tracking-[0.3em] font-bold">Premium Design Portfolio</span>
                 </div>
@@ -1262,7 +1426,7 @@
 
     <a href="https://wa.me/919963637745?text=Hi!%20This%20is%20Prashanth%20Lakkam%20%E2%80%94%20Motion%20Graphics%20Expert%20%26%20Creative%20Video%20Editor.%0AI%E2%80%99m%20currently%20open%20to%20new%20opportunities.%20Please%20let%20me%20know%20if%20you%E2%80%99re%20hiring%20for%20graphic%20design%20or%20video%20editing%20roles%2C%20or%20if%20you%20have%20any%20projects%20I%20can%20assist%20with."
         target="_blank" rel="noopener noreferrer"
-        class="fixed bottom-8 right-8 z-50 bg-[#25D366] text-[#0F172A] p-4 rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] hover:scale-110 hover:shadow-[0_10px_40px_rgba(37,211,102,0.6)] transition-all duration-300 flex items-center justify-center group"
+        class="fixed bottom-8 left-8 z-50 bg-[#25D366] text-[#0F172A] p-4 rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] hover:scale-110 hover:shadow-[0_10px_40px_rgba(37,211,102,0.6)] transition-all duration-300 flex items-center justify-center group"
         aria-label="WhatsApp Chat">
         <svg class="w-8 h-8 relative z-10" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path
@@ -1329,9 +1493,9 @@
         }
 
         const expData = [
-            { company: 'Cognizant Technology Solutions', role: 'Senior Graphic Designer / Visual Designer | Google client', duration: '07 Jan 2022 – 31 Mar 2026', highlights: ['Delivered graphic design, digital content, campaign assets, and presentation deliverables for a global technology client.', 'Collaborated with key stakeholders and managed feedback and revisions.'] },
-            { company: 'Apollo Health & Lifestyle Limited', role: 'Senior Graphic Designer', duration: '16 Sep 2016 – Jan 2022', highlights: ['Supported pan-India healthcare campaigns through creatives, brochures, folders, social media content, and internal communications.', 'Contributed to doctors’ podcast/video content and motion graphics for healthcare awareness initiatives.'] },
-            { company: 'Anantha Cybertech Private Limited', role: 'Graphic Design / Creative role', duration: '28 Jul 2015 – 28 Jul 2016', highlights: ['Designed websites and digital creatives for UK-based online stores, including banners, logos, brochures, and Google Ads.', 'Created website layouts, email designs, site graphics, redesign assets, and static/Flash banners.'] }
+            { company: 'Cognizant Technology Solutions', role: 'Senior Graphic Designer / Visual Designer', client: 'Google Client', duration: 'January 2022 – March 2026', location: 'Hyderabad', highlights: ['Delivered graphic design, digital content, campaign assets, and presentation deliverables for a global technology client.', 'Collaborated with key stakeholders and managed feedback and revisions.'] },
+            { company: 'Apollo Health & Lifestyle Limited', role: 'Senior Graphic Designer', duration: 'September 2016 – January 2022', location: 'Hyderabad', highlights: ['Supported pan-India healthcare campaigns through creatives, brochures, folders, social media content, and internal communications.', 'Contributed to doctors’ podcast/video content and motion graphics for healthcare awareness initiatives.'] },
+            { company: 'Anantha Cybertech Private Limited', role: 'Graphic Design / Creative Role', duration: 'July 2015 – July 2016', location: 'Hyderabad', highlights: ['Designed websites and digital creatives for UK-based online stores, including banners, logos, brochures, and Google Ads.', 'Created website layouts, email designs, site graphics, redesign assets, and static/Flash banners.'] }
         ];
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -1412,6 +1576,20 @@
             const mb = document.getElementById('mobile-menu-btn'), m = document.getElementById('mobile-menu');
             if (mb && m) { mb.addEventListener('click', () => m.classList.toggle('hidden')); document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => m.classList.add('hidden'))); }
 
+            const filterButtons = document.querySelectorAll('.filter-button');
+            const projectCards = document.querySelectorAll('.project-card');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(item => item.classList.remove('active'));
+                    button.classList.add('active');
+                    const filter = button.dataset.filter;
+                    projectCards.forEach(card => {
+                        const categories = card.dataset.category || '';
+                        card.classList.toggle('project-card-hidden', filter !== 'all' && !categories.includes(filter));
+                    });
+                });
+            });
+
             const nav = document.getElementById('timeline-nav'), detail = document.getElementById('experience-detail');
             expData.forEach((job, i) => {
                 const b = document.createElement('div'); b.className = `timeline-item cursor-pointer p-5 -ml-6 border-l-2 border-transparent rounded-r-xl mb-2 ${i === 0 ? 'active' : ''}`;
@@ -1419,7 +1597,7 @@
                 b.onclick = () => { document.querySelectorAll('.timeline-item').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderJ(job); };
                 nav.appendChild(b);
             });
-            function renderJ(j) { detail.innerHTML = `<div class="animate-fade-in absolute w-full h-full inset-0 p-10"><div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div><h3 class="text-3xl font-extrabold text-[#0F172A] relative z-10">${j.role}</h3><p class="text-xl text-[#FF3B30] font-bold mb-8 relative z-10">${j.company}</p><ul class="space-y-6 relative z-10">${j.highlights.map(h => `<li class="flex gap-4 items-start"><span class="text-[#FF3B30] text-lg mt-0.5">◈</span><span class="text-[#334155] leading-relaxed font-medium text-lg">${h}</span></li>`).join('')}</ul></div>`; }
+            function renderJ(j) { detail.innerHTML = `<div class="animate-fade-in absolute w-full h-full inset-0 p-10"><div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div><h3 class="text-3xl font-extrabold text-[#0F172A] relative z-10">${j.role}</h3><p class="text-xl text-[#FF3B30] font-bold relative z-10">${j.company}</p><p class="text-sm text-[#334155] font-semibold mt-2 mb-2 relative z-10">${j.client ? j.client + ' · ' : ''}${j.location}</p><p class="text-sm text-[#334155] mb-8 relative z-10">${j.duration}</p><ul class="space-y-6 relative z-10">${j.highlights.map(h => `<li class="flex gap-4 items-start"><span class="text-[#FF3B30] text-lg mt-0.5">◈</span><span class="text-[#334155] leading-relaxed font-medium text-lg">${h}</span></li>`).join('')}</ul></div>`; }
             renderJ(expData[0]);
 
             const ctx = document.getElementById('skillsChart').getContext('2d');
