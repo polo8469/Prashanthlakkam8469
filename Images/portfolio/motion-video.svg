@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" role="img" aria-labelledby="title desc">
+  <title id="title">Motion graphics and video infographic</title>
+  <desc id="desc">Three-dimensional clapperboard with film strip and play button.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EEF3FF"/><stop offset="1" stop-color="#DCE8F7"/></linearGradient>
+    <linearGradient id="board" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#244B82"/><stop offset="1" stop-color="#101F43"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#0F172A" flood-opacity=".20"/></filter>
+  </defs>
+  <path d="M18 209c30-46 69-70 113-83 42-13 62-42 94-69 37 24 75 68 91 111 15 40-8 79-48 92-70 23-201 1-250-51z" fill="url(#bg)"/>
+  <circle cx="303" cy="63" r="27" fill="#FF5A5F" opacity=".15"/>
+  <g transform="rotate(-8 180 150)" filter="url(#shadow)">
+    <rect x="70" y="112" width="214" height="126" rx="16" fill="url(#board)"/>
+    <rect x="70" y="112" width="214" height="46" rx="16" fill="#EAF1FA"/>
+    <g fill="#0F172A">
+      <path d="M70 112h36l-13 46H58z"/><path d="M137 112h36l-13 46h-36z"/><path d="M204 112h36l-13 46h-36z"/><path d="M271 112h13v46h-26z"/>
+    </g>
+    <circle cx="177" cy="176" r="44" fill="#FF5A5F" stroke="#FFFFFF" stroke-width="7"/>
+    <path d="M166 153l34 23-34 23z" fill="#FFFFFF"/>
+  </g>
+  <g transform="rotate(7 82 228)">
+    <rect x="34" y="214" width="78" height="44" rx="8" fill="#F7FAFF" stroke="#C1D2E8" stroke-width="4"/>
+    <circle cx="52" cy="236" r="7" fill="#2D63DC"/><circle cx="74" cy="236" r="7" fill="#FF5A5F"/><circle cx="96" cy="236" r="7" fill="#2D63DC"/>
+  </g>
+  <path d="M284 154c20-8 35-21 42-39M285 169c27-4 43-14 53-29" fill="none" stroke="#5A83C8" stroke-width="5" stroke-linecap="round"/>
+</svg>

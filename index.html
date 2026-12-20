@@ -238,35 +238,122 @@
         .project-card-hidden { display: none !important; }
         .portfolio-folder-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
         }
         .portfolio-folder {
-            min-height: 150px;
+            position: relative;
+            min-height: 258px;
             border: 1px solid rgba(15, 23, 42, 0.07);
             border-radius: 16px;
-            background: #F3F5F7;
+            background: #F7F9FC;
             color: #0F172A;
-            padding: 24px 20px 18px;
+            padding: 18px;
             text-align: left;
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(120px, 0.92fr);
+            align-items: center;
+            gap: 12px;
+            overflow: hidden;
+            isolation: isolate;
             transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+        }
+        .portfolio-folder::before {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            right: -70px;
+            top: -65px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.08);
+            transition: transform 300ms ease;
+            z-index: -1;
+        }
+        .portfolio-folder::after {
+            content: "";
+            position: absolute;
+            width: 54px;
+            height: 54px;
+            left: 8px;
+            bottom: -24px;
+            border: 1px solid rgba(255, 59, 48, 0.13);
+            border-radius: 50%;
+            z-index: -1;
+            transition: transform 300ms ease;
         }
         .portfolio-folder:hover,
         .portfolio-folder:focus-visible {
             transform: translateY(-4px);
-            background: #EEF1F5;
+            background: #FFFFFF;
             border-color: rgba(255, 59, 48, 0.35);
-            box-shadow: 0 16px 35px rgba(15, 23, 42, 0.10);
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
             outline: none;
         }
-        .portfolio-folder-icon {
-            width: 62px;
-            height: 48px;
-            transition: transform 220ms ease;
+        .portfolio-folder:hover::before {
+            transform: translate(-8px, 8px) scale(1.08);
         }
-        .portfolio-folder:hover .portfolio-folder-icon,
-        .portfolio-folder:focus-visible .portfolio-folder-icon {
-            transform: translateY(-3px) scale(1.03);
+        .portfolio-folder:hover::after {
+            transform: translate(10px, -8px);
+        }
+        .portfolio-folder-art {
+            width: 100%;
+            min-width: 0;
+            align-self: stretch;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .portfolio-folder-art img {
+            width: 100%;
+            max-height: 210px;
+            object-fit: contain;
+            transition: transform 300ms cubic-bezier(.2,.75,.25,1);
+            filter: drop-shadow(0 14px 18px rgba(15, 23, 42, 0.10));
+        }
+        .portfolio-folder:hover .portfolio-folder-art img,
+        .portfolio-folder:focus-visible .portfolio-folder-art img {
+            transform: scale(1.055) translateY(-3px);
+        }
+        .portfolio-folder-copy {
+            min-width: 0;
+        }
+        .portfolio-folder-number {
+            display: block;
+            color: #64748B;
+            font-size: 11px;
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            margin-bottom: 10px;
+        }
+        .portfolio-folder-title {
+            color: #0F172A;
+            font-size: 17px;
+            line-height: 1.28;
+            font-weight: 800;
+            margin: 0;
+        }
+        .portfolio-folder-arrow {
+            width: 42px;
+            height: 42px;
+            margin-top: 18px;
+            border-radius: 50%;
+            border: 1px solid rgba(15, 23, 42, 0.10);
+            background: #FFFFFF;
+            color: #FF3B30;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+            transition: transform 300ms ease, background-color 300ms ease, color 300ms ease;
+        }
+        .portfolio-folder:hover .portfolio-folder-arrow,
+        .portfolio-folder:focus-visible .portfolio-folder-arrow {
+            transform: translateX(5px);
+            background: #FF3B30;
+            color: #FFFFFF;
         }
         .portfolio-gallery-card {
             border: 1px solid rgba(15, 23, 42, 0.08);
@@ -296,7 +383,11 @@
                 grid-template-columns: 1fr;
             }
             .portfolio-folder {
-                min-height: 132px;
+                min-height: 220px;
+                grid-template-columns: minmax(0, 1.12fr) minmax(112px, 0.88fr);
+            }
+            .portfolio-folder-title {
+                font-size: 16px;
             }
         }
         .filter-button.active {
@@ -585,50 +676,64 @@
 
             <div id="portfolio-folder-grid" class="portfolio-folder-grid mb-4" aria-label="Portfolio folders">
                 <a href="https://drive.google.com/drive/folders/1HiMEfNA3-fIJWCI81GjVyptTiruvEEJG" target="_blank" rel="noopener noreferrer" class="portfolio-folder" aria-label="Open 01 Presentation Design folder in Google Drive">
-                    <div class="flex items-start justify-between">
-                        <svg class="portfolio-folder-icon" viewBox="0 0 72 54" aria-hidden="true">
-                            <path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7v25c0 4-3 7-7 7H11c-4 0-7-3-7-7V14z" fill="#CBD3DD"/>
-                            <path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7H4v-8z" fill="#DDE3EA"/>
-                            <path d="M11 21h50c4 0 7 3 7 7v19c0 4-3 7-7 7H11c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#E9EDF2"/>
-                        </svg>
-                        <span class="text-[#94A3B8] text-xl" aria-hidden="true">⋮</span>
+                    <div class="portfolio-folder-art">
+                        <img src="Images/portfolio/presentation-design.svg" alt="Presentation design infographic illustration" loading="lazy">
                     </div>
-                    <h3 class="mt-5 font-bold text-base leading-snug">01 - Presentation Design</h3>
+                    <div class="portfolio-folder-copy">
+                        <span class="portfolio-folder-number">01 / 06</span>
+                        <h3 class="portfolio-folder-title">Presentation Design</h3>
+                        <span class="portfolio-folder-arrow" aria-hidden="true">→</span>
+                    </div>
                 </a>
                 <a href="https://drive.google.com/drive/folders/1cKT5haoGHNopbRmKM65fZEr1xnNcKk6q" target="_blank" rel="noopener noreferrer" class="portfolio-folder" aria-label="Open 02 Graphic Design folder in Google Drive">
-                    <div class="flex items-start justify-between">
-                        <svg class="portfolio-folder-icon" viewBox="0 0 72 54" aria-hidden="true"><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7v25c0 4-3 7-7 7H11c-4 0-7-3-7-7V14z" fill="#CBD3DD"/><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7H4v-8z" fill="#DDE3EA"/><path d="M11 21h50c4 0 7 3 7 7v19c0 4-3 7-7 7H11c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#E9EDF2"/></svg>
-                        <span class="text-[#94A3B8] text-xl" aria-hidden="true">⋮</span>
+                    <div class="portfolio-folder-art">
+                        <img src="Images/portfolio/graphic-design.svg" alt="Graphic design pen nib and vector curves illustration" loading="lazy">
                     </div>
-                    <h3 class="mt-5 font-bold text-base leading-snug">02 - Graphic Design</h3>
+                    <div class="portfolio-folder-copy">
+                        <span class="portfolio-folder-number">02 / 06</span>
+                        <h3 class="portfolio-folder-title">Graphic Design</h3>
+                        <span class="portfolio-folder-arrow" aria-hidden="true">→</span>
+                    </div>
                 </a>
                 <a href="https://drive.google.com/drive/folders/1vvTnUZ3wDGLxLP30fNYLRcdSmFvkP0Lb" target="_blank" rel="noopener noreferrer" class="portfolio-folder" aria-label="Open 03 Motion Graphics and Video Editing folder in Google Drive">
-                    <div class="flex items-start justify-between">
-                        <svg class="portfolio-folder-icon" viewBox="0 0 72 54" aria-hidden="true"><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7v25c0 4-3 7-7 7H11c-4 0-7-3-7-7V14z" fill="#CBD3DD"/><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7H4v-8z" fill="#DDE3EA"/><path d="M11 21h50c4 0 7 3 7 7v19c0 4-3 7-7 7H11c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#E9EDF2"/></svg>
-                        <span class="text-[#94A3B8] text-xl" aria-hidden="true">⋮</span>
+                    <div class="portfolio-folder-art">
+                        <img src="Images/portfolio/motion-video.svg" alt="Motion graphics clapperboard and film editing illustration" loading="lazy">
                     </div>
-                    <h3 class="mt-5 font-bold text-base leading-snug">03 - Motion Graphics &amp; Video Editing</h3>
+                    <div class="portfolio-folder-copy">
+                        <span class="portfolio-folder-number">03 / 06</span>
+                        <h3 class="portfolio-folder-title">Motion Graphics &amp; Video Editing</h3>
+                        <span class="portfolio-folder-arrow" aria-hidden="true">→</span>
+                    </div>
                 </a>
                 <a href="https://drive.google.com/drive/folders/1iI7v4nHqNtOIFRn27JcRjwArymKaWAEr" target="_blank" rel="noopener noreferrer" class="portfolio-folder" aria-label="Open 04 Healthcare Campaigns folder in Google Drive">
-                    <div class="flex items-start justify-between">
-                        <svg class="portfolio-folder-icon" viewBox="0 0 72 54" aria-hidden="true"><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7v25c0 4-3 7-7 7H11c-4 0-7-3-7-7V14z" fill="#CBD3DD"/><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7H4v-8z" fill="#DDE3EA"/><path d="M11 21h50c4 0 7 3 7 7v19c0 4-3 7-7 7H11c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#E9EDF2"/></svg>
-                        <span class="text-[#94A3B8] text-xl" aria-hidden="true">⋮</span>
+                    <div class="portfolio-folder-art">
+                        <img src="Images/portfolio/healthcare-campaigns.svg" alt="Healthcare campaigns stethoscope and medical cross illustration" loading="lazy">
                     </div>
-                    <h3 class="mt-5 font-bold text-base leading-snug">04 - Healthcare Campaigns</h3>
+                    <div class="portfolio-folder-copy">
+                        <span class="portfolio-folder-number">04 / 06</span>
+                        <h3 class="portfolio-folder-title">Healthcare Campaigns</h3>
+                        <span class="portfolio-folder-arrow" aria-hidden="true">→</span>
+                    </div>
                 </a>
                 <a href="https://drive.google.com/drive/folders/1h6NKMJIIunue3L3MiTm6gY-TGTNgL4xd" target="_blank" rel="noopener noreferrer" class="portfolio-folder" aria-label="Open 05 AI Creative Work folder in Google Drive">
-                    <div class="flex items-start justify-between">
-                        <svg class="portfolio-folder-icon" viewBox="0 0 72 54" aria-hidden="true"><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7v25c0 4-3 7-7 7H11c-4 0-7-3-7-7V14z" fill="#CBD3DD"/><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7H4v-8z" fill="#DDE3EA"/><path d="M11 21h50c4 0 7 3 7 7v19c0 4-3 7-7 7H11c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#E9EDF2"/></svg>
-                        <span class="text-[#94A3B8] text-xl" aria-hidden="true">⋮</span>
+                    <div class="portfolio-folder-art">
+                        <img src="Images/portfolio/ai-creative.svg" alt="AI processor chip and digital circuit illustration" loading="lazy">
                     </div>
-                    <h3 class="mt-5 font-bold text-base leading-snug">05 - AI Creative Work</h3>
+                    <div class="portfolio-folder-copy">
+                        <span class="portfolio-folder-number">05 / 06</span>
+                        <h3 class="portfolio-folder-title">AI Creative Work</h3>
+                        <span class="portfolio-folder-arrow" aria-hidden="true">→</span>
+                    </div>
                 </a>
                 <a href="https://drive.google.com/drive/folders/1Cj-2HD94n0Ioy8IPbE3NyrbsidiI4e71" target="_blank" rel="noopener noreferrer" class="portfolio-folder" aria-label="Open 06 Resume folder in Google Drive">
-                    <div class="flex items-start justify-between">
-                        <svg class="portfolio-folder-icon" viewBox="0 0 72 54" aria-hidden="true"><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7v25c0 4-3 7-7 7H11c-4 0-7-3-7-7V14z" fill="#CBD3DD"/><path d="M4 14c0-4 3-7 7-7h17l7 8h26c4 0 7 3 7 7H4v-8z" fill="#DDE3EA"/><path d="M11 21h50c4 0 7 3 7 7v19c0 4-3 7-7 7H11c-4 0-7-3-7-7V28c0-4 3-7 7-7z" fill="#E9EDF2"/></svg>
-                        <span class="text-[#94A3B8] text-xl" aria-hidden="true">⋮</span>
+                    <div class="portfolio-folder-art">
+                        <img src="Images/portfolio/resume.svg" alt="Professional resume document and download symbol illustration" loading="lazy">
                     </div>
-                    <h3 class="mt-5 font-bold text-base leading-snug">06 - Resume</h3>
+                    <div class="portfolio-folder-copy">
+                        <span class="portfolio-folder-number">06 / 06</span>
+                        <h3 class="portfolio-folder-title">Resume</h3>
+                        <span class="portfolio-folder-arrow" aria-hidden="true">→</span>
+                    </div>
                 </a>
             </div>
 

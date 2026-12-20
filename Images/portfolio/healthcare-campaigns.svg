@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" role="img" aria-labelledby="title desc">
+  <title id="title">Healthcare campaigns infographic</title>
+  <desc id="desc">Three-dimensional stethoscope with medical cross and healthcare elements.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EEF7FF"/><stop offset="1" stop-color="#DDF1F6"/></linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#75A7EB"/><stop offset=".5" stop-color="#2F66B5"/><stop offset="1" stop-color="#18396F"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#153257" flood-opacity=".16"/></filter>
+  </defs>
+  <path d="M20 204c35-39 77-56 112-68 49-17 71-52 107-70 27 27 55 64 64 106 10 48-28 82-70 91-71 15-165-5-213-59z" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <circle cx="96" cy="78" r="38" fill="#FFFFFF" stroke="#D1DFF1" stroke-width="5"/>
+    <path d="M96 60v36M78 78h36" stroke="#FF5A5F" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <path d="M169 74c-1 42 12 62 43 75" fill="none" stroke="url(#tube)" stroke-width="13" stroke-linecap="round"/>
+  <path d="M254 74c2 43-11 61-42 75" fill="none" stroke="url(#tube)" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="169" cy="72" r="10" fill="#173A70"/>
+  <circle cx="254" cy="72" r="10" fill="#173A70"/>
+  <path d="M212 149c0 37-29 57-57 57" fill="none" stroke="url(#tube)" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="155" cy="206" r="31" fill="#EEF5FF" stroke="#173A70" stroke-width="10"/>
+  <circle cx="155" cy="206" r="17" fill="#FFFFFF" stroke="#82A9DE" stroke-width="5"/>
+  <rect x="268" y="176" width="58" height="58" rx="16" fill="#FFFFFF" stroke="#D1E1F1" stroke-width="4" transform="rotate(8 268 176)"/>
+  <path d="M297 188v34M280 205h34" stroke="#FF5A5F" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="294" cy="82" r="16" fill="#FFFFFF" stroke="#5C86CA" stroke-width="5"/>
+  <path d="M294 71v22M283 82h22" stroke="#FF5A5F" stroke-width="5" stroke-linecap="round"/>
+</svg>

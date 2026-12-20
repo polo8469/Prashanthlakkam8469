@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" role="img" aria-labelledby="title desc">
+  <title id="title">Professional resume infographic</title>
+  <desc id="desc">Three-dimensional resume document with profile silhouette and coral download symbol.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EEF5FF"/><stop offset="1" stop-color="#DDEAFF"/></linearGradient>
+    <linearGradient id="doc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF1FA"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#0F172A" flood-opacity=".16"/></filter>
+  </defs>
+  <path d="M24 205c31-43 69-64 108-75 47-13 68-45 105-68 33 27 69 63 79 107 11 49-24 87-67 94-72 12-174-8-225-58z" fill="url(#bg)"/>
+  <circle cx="297" cy="66" r="28" fill="#FF6B6B" opacity=".16"/>
+  <g transform="rotate(-5 180 152)" filter="url(#shadow)">
+    <rect x="112" y="52" width="156" height="184" rx="14" fill="#BBC9DB"/>
+    <rect x="98" y="38" width="156" height="184" rx="14" fill="url(#doc)" stroke="#D1DCEB" stroke-width="4"/>
+    <circle cx="143" cy="82" r="19" fill="#DDE8F8"/>
+    <path d="M132 108c3-13 18-20 25-4v8h-28z" fill="#9CB5D8"/>
+    <rect x="171" y="67" width="58" height="8" rx="4" fill="#173A70"/>
+    <rect x="171" y="82" width="43" height="5" rx="2.5" fill="#A7B6CA"/>
+    <rect x="171" y="94" width="52" height="5" rx="2.5" fill="#A7B6CA"/>
+    <rect x="125" y="122" width="99" height="7" rx="3.5" fill="#9CB2CE"/>
+    <rect x="125" y="138" width="99" height="7" rx="3.5" fill="#C3CFE0"/>
+    <rect x="125" y="154" width="76" height="7" rx="3.5" fill="#C3CFE0"/>
+    <rect x="125" y="176" width="99" height="7" rx="3.5" fill="#9CB2CE"/>
+  </g>
+  <circle cx="270" cy="207" r="40" fill="#FF5A5F" stroke="#FFFFFF" stroke-width="7"/>
+  <path d="M270 186v35M258 210l12 12 12-12" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="44" y="173" width="54" height="54" rx="14" fill="#FFFFFF" stroke="#D1DCEC" stroke-width="4" transform="rotate(-8 44 173)"/>
+  <circle cx="71" cy="190" r="9" fill="#2D63DC"/><path d="M57 215c2-13 26-13 28 0" fill="#2D63DC"/>
+</svg>
