@@ -430,6 +430,95 @@
                 min-width: 190px;
             }
         }
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        #experience-detail {
+            min-height: 420px;
+            height: auto;
+            max-height: none;
+            overflow: visible;
+        }
+        .experience-content {
+            position: relative;
+            width: 100%;
+            min-height: 0;
+            height: auto;
+            padding: 40px;
+        }
+        @media (max-width: 1024px) {
+            main {
+                width: 100%;
+            }
+            #experience-detail {
+                min-height: 0;
+            }
+            .experience-content {
+                padding: 28px;
+            }
+        }
+        @media (max-width: 640px) {
+            main {
+                max-width: 100%;
+                overflow-x: clip;
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+            }
+            main section {
+                min-width: 0;
+            }
+            h1 {
+                font-size: 2.5rem !important;
+                line-height: 1.08;
+                overflow-wrap: anywhere;
+            }
+            h2 {
+                overflow-wrap: anywhere;
+            }
+            .experience-content {
+                padding: 22px 18px;
+            }
+            .experience-content h3 {
+                font-size: 1.4rem;
+                line-height: 1.25;
+            }
+            .experience-content p,
+            .experience-content li {
+                overflow-wrap: anywhere;
+            }
+            .experience-content ul {
+                margin-top: 8px;
+            }
+            .experience-content li {
+                font-size: 0.95rem;
+                line-height: 1.65;
+                gap: 10px;
+            }
+            .glass-panel,
+            .card-hover,
+            .portfolio-folder {
+                max-width: 100%;
+            }
+            .grid {
+                min-width: 0;
+            }
+            .portfolio-folder {
+                min-height: 220px;
+            }
+            .chart-container {
+                height: 300px;
+            }
+            #scrollToTopBtn {
+                right: 16px;
+                bottom: calc(96px + env(safe-area-inset-bottom));
+            }
+            a[aria-label="WhatsApp Chat"] {
+                left: 16px;
+                bottom: calc(16px + env(safe-area-inset-bottom));
+            }
+        }
     </style>
 </head>
 
@@ -1129,7 +1218,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10" aria-hidden="true">
                 <div class="lg:col-span-4 space-y-3 border-l-2 border-black/5 pl-6" id="timeline-nav"></div>
                 <div class="lg:col-span-8">
-                    <div class="glass-panel p-10 rounded-3xl shadow-2xl min-h-[420px] relative overflow-hidden"
+                    <div class="glass-panel p-0 rounded-3xl shadow-2xl relative"
                         id="experience-detail"></div>
                 </div>
             </div>
@@ -1903,7 +1992,7 @@
                 b.onclick = () => { document.querySelectorAll('.timeline-item').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderJ(job); };
                 nav.appendChild(b);
             });
-            function renderJ(j) { detail.innerHTML = `<div class="animate-fade-in absolute w-full h-full inset-0 p-10"><div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div><h3 class="text-3xl font-extrabold text-[#0F172A] relative z-10">${j.role}</h3><p class="text-xl text-[#FF3B30] font-bold relative z-10">${j.company}</p><p class="text-sm text-[#334155] font-semibold mt-2 mb-2 relative z-10">${j.client ? j.client + ' · ' : ''}${j.location}</p><p class="text-sm text-[#334155] mb-8 relative z-10">${j.duration}</p><ul class="space-y-6 relative z-10">${j.highlights.map(h => `<li class="flex gap-4 items-start"><span class="text-[#FF3B30] text-lg mt-0.5">◈</span><span class="text-[#334155] leading-relaxed font-medium text-lg">${h}</span></li>`).join('')}</ul></div>`; }
+            function renderJ(j) { detail.innerHTML = `<div class="experience-content animate-fade-in"><div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div><h3 class="text-3xl font-extrabold text-[#0F172A] relative z-10">${j.role}</h3><p class="text-xl text-[#FF3B30] font-bold relative z-10">${j.company}</p><p class="text-sm text-[#334155] font-semibold mt-2 mb-2 relative z-10">${j.client ? j.client + ' · ' : ''}${j.location}</p><p class="text-sm text-[#334155] mb-6 relative z-10">${j.duration}</p><ul class="space-y-5 relative z-10">${j.highlights.map(h => `<li class="flex gap-3 items-start"><span class="text-[#FF3B30] text-lg mt-0.5">◈</span><span class="text-[#334155] leading-relaxed font-medium">${h}</span></li>`).join('')}</ul></div>`; }
             renderJ(expData[0]);
 
             const ctx = document.getElementById('skillsChart').getContext('2d');

@@ -141,6 +141,57 @@
         .marquee-ltr {
             animation: marquee-ltr 20s linear infinite;
         }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        main {
+            min-width: 0;
+        }
+        .project-card,
+        .glass-panel {
+            max-width: 100%;
+        }
+        .project-card {
+            height: auto;
+            min-height: 0;
+        }
+        @media (max-width: 640px) {
+            main {
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+                overflow-x: clip;
+            }
+            main h1 {
+                font-size: 2.5rem !important;
+                line-height: 1.08;
+                overflow-wrap: anywhere;
+            }
+            .project-card {
+                min-width: 0;
+            }
+            .project-card h3,
+            .project-card p {
+                overflow-wrap: anywhere;
+            }
+            #filter-bar {
+                gap: 8px;
+            }
+            .filter-btn {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+            .custom-cursor,
+            .custom-cursor-follower,
+            .noise {
+                display: none;
+            }
+            body {
+                cursor: auto !important;
+            }
+        }
     </style>
 </head>
 
