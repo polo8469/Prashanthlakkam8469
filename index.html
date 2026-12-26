@@ -598,7 +598,7 @@
             transform: translateY(-1px);
         }
         body > nav button { color: white !important; position:absolute; right:0; }
-        body > nav [data-dropdown-menu] { background: #171717; border-color: rgba(255,255,255,.12); border-radius: 0 0 20px 20px; }
+        body > nav [data-dropdown-menu] { background: #171717; border-color: rgba(255,255,255,.12); border-radius:0; }
         body > nav [data-dropdown-menu] a { color: #f3f3f3; }
         body > nav [data-dropdown-menu] a:hover,
         body > nav [data-dropdown-menu] a:focus-visible { color:#fff !important; background:#ff803d; }
@@ -664,28 +664,40 @@
         @media (max-width:900px) {
             .nav-desktop { display:none !important; }
             body > nav button { display:flex !important; }
-            .hero-proof-left { left:2%; width:150px; }
-            .hero-proof-right { right:2%; width:150px; }
+            .reference-hero { min-height:560px; }
+            .hero-intro h1 { width:100%; font-size:clamp(2.1rem,8vw,3rem); line-height:.98; }
+            .hero-proof { display:flex; top:58%; z-index:2; width:clamp(90px,17vw,150px); transform:translateY(-30px); }
+            .hero-proof-left { left:2%; flex-direction:column; align-items:flex-start; }
+            .hero-proof-left > span { font-size:36px; }
+            .hero-proof-left p { margin-top:6px; font-size:clamp(10px,1.2vw,12px); line-height:1.4; }
+            .hero-proof-right { right:2%; align-items:flex-end; }
+            .hero-stars { font-size:clamp(14px,1.6vw,18px); letter-spacing:1px; }
+            .hero-proof-right strong { font-size:clamp(18px,2.2vw,24px); }
+            .hero-proof-right small { font-size:clamp(9px,1.1vw,11px); }
+            .hero-actions { bottom:140px; }
+            .hero-actions a { white-space:nowrap; }
+            .hero-portrait-stage { bottom:30px; height:360px; }
+            .hero-portrait-photo { width:min(380px,90vw); height:360px; }
         }
         @media (max-width:640px) {
             body { border-width:7px; border-radius:22px; }
-            body > nav { width:calc(100% - 16px); margin-top:8px; border-radius:22px; }
+            body > nav { width:calc(100% - 16px); margin-top:8px; border-radius:0; }
             body > nav > div:first-child > div { min-height:58px; }
-            .reference-hero { min-height:710px; border-radius:22px; padding:32px 16px 0; }
-            .hero-intro h1 { font-size:clamp(3rem,13vw,4.5rem); }
+            .reference-hero { min-height:560px; border-radius:22px; padding:32px 16px 0; }
+            .hero-intro h1 { font-size:clamp(2rem,8vw,3rem); }
             .hero-eyebrow { font-size:9px; letter-spacing:.07em; }
-            .hero-actions { bottom:92px; gap:4px; padding:4px; }
-            .hero-actions a { min-height:42px; padding:0 16px; font-size:12px; }
-            .hero-proof { top:auto; bottom:330px; width:98px; }
+            .hero-proof { top:auto; bottom:250px; width:clamp(86px,22vw,130px); transform:none; }
             .hero-proof-left { left:8px; }
-            .hero-proof-left p { font-size:10px; }
-            .hero-proof-right { right:8px; width:96px; }
+            .hero-proof-left p { font-size:10px; line-height:1.35; }
+            .hero-proof-right { right:8px; }
             .hero-stars { font-size:14px; letter-spacing:0; }
-            .hero-proof-right strong { font-size:19px; }
+            .hero-proof-right strong { font-size:18px; }
             .hero-proof-right small { font-size:9px; }
-            .hero-portrait-stage { width:100%; height:380px; }
+            .hero-actions { bottom:122px; gap:4px; padding:4px; }
+            .hero-actions a { min-height:42px; padding:0 16px; font-size:12px; }
+            .hero-portrait-stage { bottom:30px; width:100%; height:360px; }
             .hero-portrait-orbit { width:340px; bottom:-170px; }
-            .hero-portrait-photo { width:min(360px,94vw); height:370px; }
+            .hero-portrait-photo { width:min(380px,90vw); height:360px; }
             main > #portfolio { margin-top:-56px !important; }
             #portfolio { padding:68px 16px 25px; border-radius:22px; }
             .portfolio-section-heading { grid-template-columns:1fr; gap:12px; margin-bottom:28px; }
