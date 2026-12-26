@@ -45,13 +45,14 @@
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
         :root {
             --bg-main: #FFFFFF;
             --bg-secondary: #F8F9FA;
             --text-main: #0F172A;
             --text-secondary: #4B5563;
-            --accent: #FF3B30;
+            --accent: #FF803D;
             --cta: #0F172A;
             --cta-text: #FFFFFF;
         }
@@ -72,6 +73,14 @@
             max-width: 600px;
             margin: 0 auto;
             height: 350px;
+        }
+        #skills .skill-tool-grid {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+        }
+        #skills .skill-tool-grid > div {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            letter-spacing: 0.03em;
         }
 
         .timeline-item.active {
@@ -158,7 +167,7 @@
         .custom-cursor {
             width: 8px;
             height: 8px;
-            background: #FF3B30;
+            background: #FF803D;
             border-radius: 50%;
             position: fixed;
             pointer-events: none;
@@ -245,7 +254,7 @@
             position: relative;
             min-height: 258px;
             border: 1px solid rgba(15, 23, 42, 0.07);
-            border-radius: 16px;
+            border-radius: 28px;
             background: #F7F9FC;
             color: #0F172A;
             padding: 18px;
@@ -341,7 +350,7 @@
             border-radius: 50%;
             border: 1px solid rgba(15, 23, 42, 0.10);
             background: #FFFFFF;
-            color: #FF3B30;
+            color: #FF803D;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -352,7 +361,7 @@
         .portfolio-folder:hover .portfolio-folder-arrow,
         .portfolio-folder:focus-visible .portfolio-folder-arrow {
             transform: translateX(5px);
-            background: #FF3B30;
+            background: #FF803D;
             color: #FFFFFF;
         }
         .portfolio-gallery-card {
@@ -401,12 +410,14 @@
             }
             .portfolio-folder {
                 min-height: 220px;
+                border-radius: 20px;
                 grid-template-columns: minmax(0, 1.12fr) minmax(112px, 0.88fr);
             }
             .portfolio-folder-title {
                 font-size: 16px;
             }
         }
+
         .filter-button.active {
             background: #0f172a;
             color: #ffffff;
@@ -539,6 +550,147 @@
                 bottom: calc(16px + env(safe-area-inset-bottom));
             }
         }
+
+        /* Reference visual language: orange, ink and warm neutrals */
+        :root { --accent: #ff803d; --cta: #171717; }
+        html { background:#111; }
+        body {
+            margin:0;
+            border:12px solid transparent;
+            border-radius:34px;
+            background:linear-gradient(#fff,#fff) padding-box, linear-gradient(135deg,#a8b8a9 0%,#4b8cf4 24%,#8271bc 49%,#e84b54 74%,#a5c52b 100%) border-box;
+            font-family:'Manrope','Inter',sans-serif;
+        }
+        body > nav {
+            width: min(1180px, calc(100% - 32px));
+            margin: 18px auto 0;
+            border: 1px solid rgba(20,20,20,.08) !important;
+            border-radius: 999px;
+            background: #171717 !important;
+            box-shadow: 0 12px 32px rgba(18,18,18,.12);
+        }
+        body > nav > div:first-child { max-width: none; }
+        body > nav > div:first-child > div { min-height: 68px; position:relative; justify-content:center; }
+        body > nav > div:first-child > div > a:first-child,
+        body > nav > div:first-child > div > a:first-child .ml-3 { color:#fff !important; }
+        body > nav > div:first-child > div > a:first-child { position:absolute; left:50%; transform:translateX(-50%); z-index:2; }
+        .nav-desktop {
+            width:100%;
+            grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+            column-gap:clamp(280px,26vw,300px);
+            align-items:center;
+        }
+        .nav-link-group { display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; }
+        .nav-pill-link {
+            padding: 10px 12px;
+            border-radius: 999px;
+            color: #fff !important;
+            font-size: 12px;
+            font-weight:700;
+            white-space:nowrap;
+            text-decoration:none;
+            transition: color .2s ease, background-color .2s ease, transform .2s ease;
+        }
+        .nav-pill-link:hover,
+        .nav-pill-link:focus-visible {
+            color: #fff !important;
+            background: #ff803d;
+            transform: translateY(-1px);
+        }
+        body > nav button { color: white !important; position:absolute; right:0; }
+        body > nav [data-dropdown-menu] { background: #171717; border-color: rgba(255,255,255,.12); border-radius: 0 0 20px 20px; }
+        body > nav [data-dropdown-menu] a { color: #f3f3f3; }
+        body > nav [data-dropdown-menu] a:hover,
+        body > nav [data-dropdown-menu] a:focus-visible { color:#fff !important; background:#ff803d; }
+        main { display:flex; flex-direction:column; padding-top:24px !important; padding-bottom:48px !important; }
+        main > * { order:3; }
+        main > #about { order:1; }
+        main > #portfolio { order:2; }
+        main > #portfolio { margin-top:-84px !important; position:relative; z-index:5; }
+        .reference-hero {
+            min-height: 720px;
+            border-radius: 30px;
+            background: #fff;
+            padding: clamp(22px, 3vw, 40px) 28px 0;
+            isolation: isolate;
+        }
+        .hero-intro { position: relative; z-index: 2; max-width: 850px; margin: 0 auto; text-align: center; }
+        .hero-eyebrow { display:inline-flex; border:1px solid #dedede; border-radius:999px; padding:8px 15px; color:#444; font-size:11px; font-weight:800; letter-spacing:.12em; }
+        .hero-intro h1 { margin:18px 0 10px; color:#171717; font-size:clamp(3rem,7vw,6rem); line-height:.98; letter-spacing:-.075em; font-weight:800; }
+        .hero-intro h1 span { color:#ff803d; }
+        .hero-actions { position:absolute; z-index:4; left:50%; bottom:110px; transform:translateX(-50%); display:flex; justify-content:center; align-items:center; gap:8px; padding:5px; border:1px solid rgba(255,255,255,.62); border-radius:999px; background:rgba(72,67,65,.46); backdrop-filter:blur(12px); box-shadow:0 10px 28px rgba(0,0,0,.16); }
+        .hero-actions a { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:0 23px; border-radius:999px; font-weight:800; font-size:14px; transition:transform .2s ease, color .2s ease, background .2s ease, box-shadow .2s ease; }
+        .hero-actions a:hover { transform:translateY(-3px); }
+        .hero-primary { color:white; background:#ff803d; box-shadow:0 9px 20px rgba(255,128,61,.25); }
+        .hero-primary:hover { background:#ed6b2c; box-shadow:0 13px 26px rgba(255,128,61,.34); }
+        .hero-hire { color:white; background:transparent; }
+        .hero-hire:hover { background:rgba(255,255,255,.12); }
+        .hero-portrait-stage { position:absolute; z-index:3; width:min(650px,68vw); height:510px; bottom:0; left:50%; transform:translateX(-50%); display:flex; justify-content:center; align-items:flex-end; pointer-events:none; }
+        .hero-portrait-orbit { position:absolute; width:min(500px,58vw); aspect-ratio:1; bottom:-250px; border-radius:50%; background:#ffad70; }
+        .hero-portrait-photo { position:relative; width:min(510px,56vw); height:510px; overflow:visible; background:transparent; filter:drop-shadow(0 12px 16px rgba(25,20,18,.12)); }
+        .hero-portrait-photo img { display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; }
+        .hero-proof { position:absolute; z-index:2; top:52%; width:190px; color:#343b48; }
+        .hero-proof-left { left:4%; }
+        .hero-proof-left > span { display:block; color:#ff803d; font-size:48px; line-height:.8; font-weight:800; }
+        .hero-proof-left p { margin-top:10px; font-size:13px; line-height:1.55; font-weight:700; }
+        .hero-proof-right { right:4%; display:flex; flex-direction:column; align-items:flex-end; }
+        .hero-stars { color:#ff803d; font-size:19px; letter-spacing:2px; }
+        .hero-proof-right strong { color:#171717; font-size:27px; letter-spacing:-.04em; }
+        .hero-proof-right small { color:#565656; font-size:12px; }
+        .hero-mobile-contact { display:none; }
+        #portfolio {
+            position:relative;
+            overflow:hidden;
+            padding:72px clamp(28px,5vw,58px) clamp(28px,5vw,58px);
+            border-radius:30px;
+            color:#fff;
+            background-color:#171717;
+            background-image:radial-gradient(ellipse at 8% 100%, rgba(255,128,61,.19), transparent 27%), radial-gradient(ellipse at 94% 90%, rgba(255,128,61,.14), transparent 24%), repeating-linear-gradient(135deg, transparent 0 58px, rgba(255,255,255,.025) 59px 61px, transparent 62px 112px);
+        }
+        .portfolio-section-heading { display:grid; grid-template-columns:1fr minmax(260px,.8fr); align-items:end; gap:32px; margin-bottom:44px; }
+        .portfolio-section-heading h2 { color:white; font-size:clamp(2.2rem,4vw,3.5rem); line-height:1; letter-spacing:-.07em; font-weight:800; }
+        .portfolio-section-heading h2 span { color:#ff803d; }
+        .portfolio-section-heading p { max-width:560px; color:#d0d0d0; font-size:15px; line-height:1.65; }
+        .portfolio-browse-row { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 28px; color:#d0d0d0; font-size:15px; }
+        #portfolio-folder-grid .portfolio-folder { background:#222328; border-color:rgba(255,255,255,.16); color:white; }
+        #portfolio-folder-grid .portfolio-folder-title { color:white; }
+        #portfolio-folder-grid .portfolio-folder-number { color:#ffad70; }
+        #portfolio-folder-grid .portfolio-folder-arrow { background:#17202c; color:white; border-color:transparent; }
+        #portfolio-folder-grid .portfolio-folder:hover .portfolio-folder-arrow,
+        #portfolio-folder-grid .portfolio-folder:focus-visible .portfolio-folder-arrow { transform:translate(3px,-3px); background:#17202c; color:white; }
+        #portfolio-folder-grid .portfolio-folder:hover,
+        #portfolio-folder-grid .portfolio-folder:focus-visible { background:#292a30; border-color:#ff803d; box-shadow:0 18px 40px rgba(0,0,0,.25); }
+        #portfolio-folder-grid .portfolio-folder-art img { filter:drop-shadow(0 12px 14px rgba(0,0,0,.2)); }
+        @media (max-width:900px) {
+            .nav-desktop { display:none !important; }
+            body > nav button { display:flex !important; }
+            .hero-proof-left { left:2%; width:150px; }
+            .hero-proof-right { right:2%; width:150px; }
+        }
+        @media (max-width:640px) {
+            body { border-width:7px; border-radius:22px; }
+            body > nav { width:calc(100% - 16px); margin-top:8px; border-radius:22px; }
+            body > nav > div:first-child > div { min-height:58px; }
+            .reference-hero { min-height:710px; border-radius:22px; padding:32px 16px 0; }
+            .hero-intro h1 { font-size:clamp(3rem,13vw,4.5rem); }
+            .hero-eyebrow { font-size:9px; letter-spacing:.07em; }
+            .hero-actions { bottom:92px; gap:4px; padding:4px; }
+            .hero-actions a { min-height:42px; padding:0 16px; font-size:12px; }
+            .hero-proof { top:auto; bottom:330px; width:98px; }
+            .hero-proof-left { left:8px; }
+            .hero-proof-left p { font-size:10px; }
+            .hero-proof-right { right:8px; width:96px; }
+            .hero-stars { font-size:14px; letter-spacing:0; }
+            .hero-proof-right strong { font-size:19px; }
+            .hero-proof-right small { font-size:9px; }
+            .hero-portrait-stage { width:100%; height:380px; }
+            .hero-portrait-orbit { width:340px; bottom:-170px; }
+            .hero-portrait-photo { width:min(360px,94vw); height:370px; }
+            main > #portfolio { margin-top:-56px !important; }
+            #portfolio { padding:68px 16px 25px; border-radius:22px; }
+            .portfolio-section-heading { grid-template-columns:1fr; gap:12px; margin-bottom:28px; }
+
+        }
     </style>
 </head>
 
@@ -551,52 +703,28 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <a href="#" class="flex items-center group cursor-pointer">
-                    <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"
-                        class="group-hover:rotate-12 group-hover:scale-110 transition-all duration-300">
-                        <rect width="40" height="40" rx="12" fill="url(#paint0_linear)" fill-opacity="0.15"
-                            class="group-hover:fill-opacity-0.3 transition-all" />
-                        <path d="M13 12H22C25.3137 12 28 14.6863 28 18C28 21.3137 25.3137 24 22 24H13V28"
-                            stroke="url(#paint1_linear)" stroke-width="3.5" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                        <path d="M13 12V28" stroke="#000000" stroke-width="3.5" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                        <path d="M21 28L27 28" stroke="#FF3B30" stroke-width="3.5" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                        <defs>
-                            <linearGradient id="paint0_linear" x1="0" y1="0" x2="40" y2="40"
-                                gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#FF3B30" />
-                                <stop offset="1" stop-color="#0F172A" />
-                            </linearGradient>
-                            <linearGradient id="paint1_linear" x1="13" y1="12" x2="28" y2="24"
-                                gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#FF3B30" />
-                                <stop offset="1" stop-color="#0F172A" />
-                            </linearGradient>
-                        </defs>
+                    <svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="PL logo"
+                        class="group-hover:rotate-6 group-hover:scale-105 transition-all duration-300">
+                        <circle cx="20" cy="20" r="20" fill="#FF803D" />
+                        <text x="20" y="25" text-anchor="middle" fill="#FFFFFF" font-family="Manrope, sans-serif" font-size="14" font-weight="800" letter-spacing="-1">PL</text>
                     </svg>
                     <div class="ml-3 font-extrabold text-xl tracking-tighter text-[#0F172A]">
                         PRASHANTH<span
-                            class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF3B30] to-[#0F172A]">.</span>
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF803D] to-[#0F172A]">.</span>
                     </div>
                 </a>
 
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#about"
-                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">About</a>
-                    <a href="#experience"
-                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Experience</a>
-                    <a href="#portfolio"
-                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Portfolio</a>
-                    <a href="#skills"
-                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Skills</a>
-                    <a href="#education"
-                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Education</a>
-                    <a href="#certifications"
-                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Certifications</a>
-                    <a href="#contact"
-                        class="text-neutral-500 hover:text-[#FF3B30] font-semibold transition-colors">Contact</a>
-                    
+                <div class="nav-desktop hidden md:grid" aria-label="Main navigation">
+                    <div class="nav-link-group">
+                        <a href="#" class="nav-pill-link">Home</a>
+                        <a href="#about-me" class="nav-pill-link">About</a>
+                        <a href="#experience" class="nav-pill-link">Experience</a>
+                    </div>
+                    <div class="nav-link-group">
+                        <a href="Images/Prashanth-Lakkam-Senior-Graphic-Designer-Resume-2026.pdf" download="Prashanth-Lakkam-Senior-Graphic-Designer-Resume-2026.pdf" class="nav-pill-link">Resume</a>
+                        <a href="#portfolio" class="nav-pill-link">Portfolio</a>
+                        <a href="#contact" class="nav-pill-link">Contact</a>
+                    </div>
                 </div>
 
                 <div class="md:hidden flex items-center">
@@ -616,154 +744,71 @@
         <div id="mobile-menu" data-dropdown-menu="mobile-menu"
             class="md:hidden absolute w-full bg-white border-b border-black/5 shadow-xl z-50" hidden>
             <div class="px-4 pt-2 pb-4 space-y-2">
-                <a href="#about"
-                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">About</a>
+                <a href="#about-me"
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF803D] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">About</a>
                 <a href="#experience"
-                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Experience</a>
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF803D] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Experience</a>
                 <a href="#portfolio"
-                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Portfolio</a>
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF803D] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Portfolio</a>
                 <a href="#skills"
-                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Skills</a>
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF803D] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Skills</a>
                 <a href="#education"
-                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Education</a>
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF803D] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Education</a>
                 <a href="#certifications"
-                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Certifications</a>
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF803D] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Certifications</a>
                 <a href="#contact"
-                    class="mobile-link block text-[#6B7280] hover:text-[#FF3B30] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Contact</a>
+                    class="mobile-link block text-[#6B7280] hover:text-[#FF803D] hover:bg-neutral-50 px-3 py-2 rounded-md font-medium transition-colors">Contact</a>
             </div>
         </div>
     </nav>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-32">
+        <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
 
-        <section id="about" class="pt-8 relative">
-            <div
-                class="absolute top-0 right-0 w-96 h-96 bg-[#FF3B30] rounded-full blur-[150px] opacity-10 pointer-events-none">
+        <section id="about" class="reference-hero scroll-mt-28 relative overflow-hidden">
+            <div class="hero-intro reveal">
+                <span class="hero-eyebrow">Hello!</span>
+                <h1>I’m <span>Prashanth</span>,<br>Graphic Designer</h1>
             </div>
-            <div
-                class="glass-panel rounded-3xl p-8 md:p-14 flex flex-col lg:flex-row items-center lg:items-start gap-12 relative z-10 border border-white/5 shadow-2xl reveal">
-
-                <div
-                    class="profile-img-container rounded-full overflow-hidden bg-white flex items-center justify-center relative">
-                    <img id="profile-pic" src="Images/Prashanth_PP.png"
-                        alt="Portrait of Prashanth Lakkam, Senior Graphic Designer"
-                        class="w-full h-full object-cover"
-                        onerror="this.style.display='none'; document.getElementById('profile-fallback').style.display='flex';">
-                    <div id="profile-fallback"
-                        class="hidden w-full h-full bg-gradient-to-br from-blue-600 to-indigo-700 text-[#0F172A] font-bold text-5xl items-center justify-center">
-                        PL</div>
-                </div>
-
-                <div class="flex-1 space-y-8 text-center lg:text-left">
-                    <div>
-                        <div
-                            class="inline-block px-4 py-1.5 bg-[#FF3B30]/10 border border-[#FF3B30]/20 text-[#FF3B30] rounded-full text-xs font-bold mb-6 uppercase tracking-widest">
-                            PL VISUALS · Hyderabad, India · Immediate Joiner
-                        </div>
-                        <h1 class="text-5xl md:text-6xl font-extrabold text-[#0F172A] leading-tight tracking-tight mb-3">
-                            Prashanth <span class="text-gradient">Lakkam</span></h1>
-                        <h2 class="text-2xl text-[#334155] font-light leading-snug">Senior Graphic Designer | Motion Graphics &amp; Video</h2>
-                        <p class="mt-3 text-[#FF3B30] font-bold">Designing Visual Experiences That Communicate, Engage &amp; Inspire.</p>
-                    </div>
-
-                    <p class="text-lg text-[#334155] leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
-                        Senior Graphic Designer and Visual Creative Professional with over 10 years of experience in graphic design,
-                        motion graphics, video editing and visual communication. Specialising in digital and print creatives,
-                        campaign assets, corporate presentations, explainer videos and branded content.
-                    </p>
-
-                    <div class="flex flex-wrap justify-center lg:justify-start gap-5 pt-4">
-                        <a href="#portfolio"
-                            class="flex items-center gap-2 bg-[#111827] hover:bg-[#FF3B30] text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_20px_40px_-12px_rgba(255,59,48,0.4)] hover:shadow-[0_25px_50px_-12px_rgba(255,59,48,0.5)] hover:-translate-y-1">
-                            <span>↗</span> View My Work
-                        </a>
-                        <a href="Images/Prashanth-Lakkam-Senior-Graphic-Designer-Resume-2026.pdf" download="Prashanth-Lakkam-Senior-Graphic-Designer-Resume-2026.pdf"
-                            class="flex items-center gap-2 glass-panel hover:bg-white border border-black/5 hover:border-[#FF3B30]/50 text-[#0F172A] px-8 py-4 rounded-xl font-bold transition-all hover:-translate-y-1 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)]">
-                            <span class="text-[#FF3B30]">⬇</span> Download Resume
-                        </a>
-                        <a href="#contact"
-                            class="flex items-center gap-2 glass-panel hover:bg-white border border-black/5 hover:border-[#FF3B30]/50 text-[#0F172A] px-8 py-4 rounded-xl font-bold transition-all hover:-translate-y-1 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)]">
-                            <span class="text-[#FF3B30]">&#9993;</span> Contact Me
-                        </a>
-                        <div
-                            class="flex items-center gap-3 px-6 py-4 text-[#6B7280] font-medium glass-panel rounded-xl border border-black/5 hover:bg-white transition-colors cursor-default">
-                            <span class="text-[#FF3B30]">&#9742;</span> +91 9963637745
-                        </div>
-                    </div>
-                </div>
-
-                <div class="w-full lg:w-1/4">
-                    <div class="bg-white p-6 rounded-2xl border border-black/5 shadow-sm">
-                        <h3
-                            class="font-bold text-[#0F172A] mb-5 border-b border-black/5 pb-3 text-xs uppercase tracking-widest">
-                            Core Stack</h3>
-                        <div class="grid grid-cols-2 gap-3">
-                            <a href="https://www.adobe.com/creativecloud/media_125599a11cde7309730b72033f0576b3be42bca06.mp4"
-                                target="_blank" rel="noopener noreferrer"
-                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-blue-500 hover:text-blue-600 transition-all cursor-pointer">After
-                                Effects</a>
-                            <a href="https://www.adobe.com/creativecloud/media_16c53ecf364bb9cffa9323378bb03db696d84f2c7.mp4"
-                                target="_blank" rel="noopener noreferrer"
-                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-blue-500 hover:text-blue-600 transition-all cursor-pointer">Premiere
-                                Pro</a>
-                            <a href="https://www.adobe.com/creativecloud/media_13def703b57ca4bef0817cbc62c3e739add4a603d.mp4"
-                                target="_blank" rel="noopener noreferrer"
-                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-blue-500 hover:text-blue-600 transition-all cursor-pointer">Photoshop</a>
-                            <a href="https://images-tv.adobe.com/mpcv3/7062/d5dea0c7-9a4d-46fa-aee6-5d09e351bf84_1739379948.1920x1080at3000_h264.mp4#_autoplay"
-                                target="_blank" rel="noopener noreferrer"
-                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-blue-500 hover:text-blue-600 transition-all cursor-pointer">Illustrator</a>
-                            <a href="https://www.adobe.com/creativecloud/media_163c65c68b7593c66f272a2754668b55638c2c8.mp4"
-                                target="_blank" rel="noopener noreferrer"
-                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-pink-500 hover:text-pink-600 transition-all cursor-pointer">InDesign</a>
-                            <div
-                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md transition-all">PowerPoint</div>
-                            <div
-                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md transition-all">Google Gemini / Flow</div>
-                            <a href="https://www.youtube.com/watch?v=SUSQqxymCIY" target="_blank"
-                                rel="noopener noreferrer"
-                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-blue-500 hover:text-blue-600 transition-all cursor-pointer">Google
-                                Slides</a>
-                            <a href="https://www.adobe.com/products/firefly.html"
-                                target="_blank" rel="noopener noreferrer"
-                                class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[8px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md hover:border-indigo-500 hover:text-indigo-600 transition-all cursor-pointer leading-tight">Gen AI Tools (Firefly, Flow)</a>
-                            <div class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md transition-all">E-learning</div>
-                            <div class="block px-3 py-2 bg-white border border-black/5 rounded-lg text-[10px] font-extrabold text-neutral-900 uppercase text-center shadow-sm hover:shadow-md transition-all">Runway / Descript</div>
-                        </div>
-                    </div>
-                </div>
+            <aside class="hero-proof hero-proof-left"><span aria-hidden="true">“</span><p>Design that makes complex ideas easier to understand.</p></aside>
+            <div class="hero-portrait-stage" aria-label="Portrait of Prashanth Lakkam">
+                <div class="hero-portrait-orbit"></div>
+                <div class="hero-portrait-photo"><img src="Images/Prashanth_PP_Cutout_Orange.png" alt="Prashanth Lakkam in an orange jacket" onerror="this.style.display='none'"></div>
             </div>
+            <div class="hero-actions">
+                <a class="hero-primary" href="#portfolio">Portfolio <span aria-hidden="true">↗</span></a>
+                <a class="hero-hire" href="#contact">Hire me</a>
+            </div>
+            <aside class="hero-proof hero-proof-right"><span class="hero-stars" aria-label="Over 10 years of experience">★★★★★</span><strong>10+ Years</strong><small>Creative Experience</small></aside>
+            <a class="hero-mobile-contact" href="#contact">Let’s work together <span aria-hidden="true">↗</span></a>
         </section>
 
-        <section class="pt-8 relative" aria-labelledby="about-heading">
+        <section id="about-me" class="pt-8 relative scroll-mt-28" aria-labelledby="about-heading">
             <div class="max-w-5xl mx-auto">
                 <div class="mb-10 text-center">
-                    <p class="text-xs font-bold uppercase tracking-[0.35em] text-[#FF3B30] mb-4">About Me</p>
-                    <h2 id="about-heading" class="text-4xl md:text-5xl font-bold text-[#0F172A]">Creative clarity across every medium.</h2>
+                    <p class="text-xs font-bold uppercase tracking-[0.35em] text-[#FF803D] mb-4">About Me</p>
+                    <h2 id="about-heading" class="text-4xl md:text-5xl font-bold text-[#0F172A]">Designing Visual Experiences That Communicate, Engage &amp; Inspire.</h2>
                 </div>
                 <p class="text-lg md:text-xl text-[#334155] leading-relaxed text-center max-w-4xl mx-auto mb-12">
-                    A senior creative professional with 10+ years of experience delivering visual communication for
-                    healthcare, technology and corporate audiences. My work combines graphic design and branding,
-                    motion graphics and 2D animation, video editing and visual storytelling with clear, structured
-                    presentation design.
+                    Senior Graphic Designer and Visual Creative Professional with over 10 years of experience in graphic design, motion graphics, video editing and visual communication. Specialising in digital and print creatives, campaign assets, corporate presentations, explainer videos and branded content.
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     <div class="glass-panel rounded-2xl p-6 border border-black/5">
-                        <span class="text-[#FF3B30] text-sm font-bold">01</span>
+                        <span class="text-[#FF803D] text-sm font-bold">01</span>
                         <h3 class="text-lg font-bold text-[#0F172A] mt-3">Brand &amp; Digital</h3>
                         <p class="text-sm text-[#334155] mt-2">Graphic design, branding and digital campaign creatives.</p>
                     </div>
                     <div class="glass-panel rounded-2xl p-6 border border-black/5">
-                        <span class="text-[#FF3B30] text-sm font-bold">02</span>
+                        <span class="text-[#FF803D] text-sm font-bold">02</span>
                         <h3 class="text-lg font-bold text-[#0F172A] mt-3">Motion &amp; Video</h3>
                         <p class="text-sm text-[#334155] mt-2">2D animation, motion graphics and visual storytelling.</p>
                     </div>
                     <div class="glass-panel rounded-2xl p-6 border border-black/5">
-                        <span class="text-[#FF3B30] text-sm font-bold">03</span>
+                        <span class="text-[#FF803D] text-sm font-bold">03</span>
                         <h3 class="text-lg font-bold text-[#0F172A] mt-3">Presentations</h3>
                         <p class="text-sm text-[#334155] mt-2">Corporate decks, infographics and healthcare communications.</p>
                     </div>
                     <div class="glass-panel rounded-2xl p-6 border border-black/5">
-                        <span class="text-[#FF3B30] text-sm font-bold">04</span>
+                        <span class="text-[#FF803D] text-sm font-bold">04</span>
                         <h3 class="text-lg font-bold text-[#0F172A] mt-3">AI Creative</h3>
                         <p class="text-sm text-[#334155] mt-2">AI-assisted image, video and creative workflow production.</p>
                     </div>
@@ -774,7 +819,7 @@
         <!-- Clients Section -->
         <section class="py-12 border-y border-white/5 mb-16 overflow-hidden bg-[#F8F9FA] rounded-3xl reveal">
             <div class="max-w-6xl mx-auto px-4 mb-8 text-center">
-                <h4 class="text-[10px] font-black text-neutral-500 uppercase tracking-[0.4em] inline-block pb-2 border-b border-[#FF3B30]/30">Brand Collaborations & Freelance Projects</h4>
+                <h4 class="text-[10px] font-black text-neutral-500 uppercase tracking-[0.4em] inline-block pb-2 border-b border-[#FF803D]/30">Brand Collaborations & Freelance Projects</h4>
             </div>
             <div class="marquee-container relative flex overflow-hidden">
                 <div class="marquee-content marquee-ltr flex items-center gap-24 whitespace-nowrap py-4">
@@ -793,13 +838,12 @@
 
 
         <section id="portfolio" class="scroll-mt-32">
-            <div class="mb-14 text-center">
-                <h2 class="text-4xl font-bold text-[#0F172A] mb-4">Visual Portfolio <span
-                        class="text-gradient">Gallery</span></h2>
-                <p class="text-[#334155] text-lg max-w-3xl mx-auto font-light">
-                    Explore my creative work, presentations, motion graphics and visual design projects.
-                </p>
+            <div class="portfolio-section-heading">
+                <h2>Visual Portfolio <span>Gallery</span></h2>
+                <p>Explore my creative work, presentations, motion graphics and visual design projects.</p>
             </div>
+
+            <div class="portfolio-browse-row"><span>Browse by creative discipline</span></div>
 
             <div id="portfolio-folder-grid" class="portfolio-folder-grid mb-4" aria-label="Portfolio folders">
                 <a href="https://drive.google.com/drive/folders/1HiMEfNA3-fIJWCI81GjVyptTiruvEEJG" target="_blank" rel="noopener noreferrer" class="portfolio-folder" aria-label="Open 01 Presentation Design folder in Google Drive">
@@ -809,7 +853,7 @@
                     <div class="portfolio-folder-copy">
                         <span class="portfolio-folder-number">01 / 06</span>
                         <h3 class="portfolio-folder-title">Presentation Design</h3>
-                        <span class="portfolio-folder-arrow" aria-hidden="true">→</span>
+                        <span class="portfolio-folder-arrow" aria-hidden="true">↗</span>
                     </div>
                 </a>
                 <a href="https://drive.google.com/drive/folders/1cKT5haoGHNopbRmKM65fZEr1xnNcKk6q" target="_blank" rel="noopener noreferrer" class="portfolio-folder" aria-label="Open 02 Graphic Design folder in Google Drive">
@@ -819,7 +863,7 @@
                     <div class="portfolio-folder-copy">
                         <span class="portfolio-folder-number">02 / 06</span>
                         <h3 class="portfolio-folder-title">Graphic Design</h3>
-                        <span class="portfolio-folder-arrow" aria-hidden="true">→</span>
+                        <span class="portfolio-folder-arrow" aria-hidden="true">↗</span>
                     </div>
                 </a>
                 <a href="https://drive.google.com/drive/folders/1vvTnUZ3wDGLxLP30fNYLRcdSmFvkP0Lb" target="_blank" rel="noopener noreferrer" class="portfolio-folder" aria-label="Open 03 Motion Graphics and Video Editing folder in Google Drive">
@@ -829,7 +873,7 @@
                     <div class="portfolio-folder-copy">
                         <span class="portfolio-folder-number">03 / 06</span>
                         <h3 class="portfolio-folder-title">Motion Graphics &amp; Video Editing</h3>
-                        <span class="portfolio-folder-arrow" aria-hidden="true">→</span>
+                        <span class="portfolio-folder-arrow" aria-hidden="true">↗</span>
                     </div>
                 </a>
                 <a href="https://drive.google.com/drive/folders/1iI7v4nHqNtOIFRn27JcRjwArymKaWAEr" target="_blank" rel="noopener noreferrer" class="portfolio-folder" aria-label="Open 04 Healthcare Campaigns folder in Google Drive">
@@ -839,7 +883,7 @@
                     <div class="portfolio-folder-copy">
                         <span class="portfolio-folder-number">04 / 06</span>
                         <h3 class="portfolio-folder-title">Healthcare Campaigns</h3>
-                        <span class="portfolio-folder-arrow" aria-hidden="true">→</span>
+                        <span class="portfolio-folder-arrow" aria-hidden="true">↗</span>
                     </div>
                 </a>
                 <a href="https://drive.google.com/drive/folders/1h6NKMJIIunue3L3MiTm6gY-TGTNgL4xd" target="_blank" rel="noopener noreferrer" class="portfolio-folder" aria-label="Open 05 AI Creative Work folder in Google Drive">
@@ -849,7 +893,7 @@
                     <div class="portfolio-folder-copy">
                         <span class="portfolio-folder-number">05 / 06</span>
                         <h3 class="portfolio-folder-title">AI Creative Work</h3>
-                        <span class="portfolio-folder-arrow" aria-hidden="true">→</span>
+                        <span class="portfolio-folder-arrow" aria-hidden="true">↗</span>
                     </div>
                 </a>
                 <a href="https://drive.google.com/drive/folders/1Cj-2HD94n0Ioy8IPbE3NyrbsidiI4e71" target="_blank" rel="noopener noreferrer" class="portfolio-folder" aria-label="Open 06 Resume folder in Google Drive">
@@ -859,17 +903,17 @@
                     <div class="portfolio-folder-copy">
                         <span class="portfolio-folder-number">06 / 06</span>
                         <h3 class="portfolio-folder-title">Resume</h3>
-                        <span class="portfolio-folder-arrow" aria-hidden="true">→</span>
+                        <span class="portfolio-folder-arrow" aria-hidden="true">↗</span>
                     </div>
                 </a>
             </div>
 
             <div id="portfolio-detail" class="hidden" aria-live="polite">
-                <button type="button" id="portfolio-back" class="mb-8 inline-flex items-center gap-2 text-sm font-bold text-[#334155] hover:text-[#FF3B30] transition-colors">
+                <button type="button" id="portfolio-back" class="mb-8 inline-flex items-center gap-2 text-sm font-bold text-[#334155] hover:text-[#FF803D] transition-colors">
                     <span aria-hidden="true">←</span> Back to folders
                 </button>
                 <div class="mb-8">
-                    <p id="portfolio-detail-kicker" class="text-xs font-bold uppercase tracking-[0.28em] text-[#FF3B30] mb-3"></p>
+                    <p id="portfolio-detail-kicker" class="text-xs font-bold uppercase tracking-[0.28em] text-[#FF803D] mb-3"></p>
                     <h3 id="portfolio-detail-title" class="text-3xl md:text-4xl font-bold text-[#0F172A]"></h3>
                 </div>
                 <div id="portfolio-gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
@@ -899,16 +943,16 @@
                         </div>
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
-                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Healthcare / CRM</div>
+                        <div class="text-[10px] font-bold text-[#FF803D] uppercase tracking-widest mb-3">Healthcare / CRM</div>
                         <h3 class="text-2xl font-bold text-[#0F172A] mb-3">A New Dawn in Medicine</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">A cinematic healthcare presentation highlighting leadership in CRM care and innovation in T2D, CKD & HF.</p>
                         <div class="mt-auto flex flex-wrap gap-2 mb-4">
-                            <a href="Images/A New Dawn in Medicine.pdf" target="_blank" onclick="event.stopPropagation()" class="px-4 py-2 bg-emerald-600 hover:bg-[#FF3B30] text-white text-xs rounded-lg font-bold transition-colors flex items-center gap-2">
+                            <a href="Images/A New Dawn in Medicine.pdf" target="_blank" onclick="event.stopPropagation()" class="px-4 py-2 bg-emerald-600 hover:bg-[#FF803D] text-white text-xs rounded-lg font-bold transition-colors flex items-center gap-2">
                                 <span>PPT Presentation</span>
                                 <span class="text-[10px]">⬇</span>
                             </a>
                         </div>
-                        <button onclick="event.stopPropagation(); openCRMModal()" class="w-full py-3 bg-[#FF3B30]/10 border border-emerald-500/20 hover:bg-[#FF3B30]/20 text-[#FF3B30] rounded-xl font-bold text-sm transition-all">View Documentation</button>
+                        <button onclick="event.stopPropagation(); openCRMModal()" class="w-full py-3 bg-[#FF803D]/10 border border-emerald-500/20 hover:bg-[#FF803D]/20 text-[#FF803D] rounded-xl font-bold text-sm transition-all">View Documentation</button>
                     </div>
                 </div>
 
@@ -946,7 +990,7 @@
                         </div>
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
-                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Motion / Product</div>
+                        <div class="text-[10px] font-bold text-[#FF803D] uppercase tracking-widest mb-3">Motion / Product</div>
                         <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Google Agentspace – Product Sizzle Reel</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">Project details and preview will be added when the approved thumbnail or video is supplied.</p>
                         <div class="mt-auto flex flex-wrap gap-2">
@@ -962,13 +1006,13 @@
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
                         <!-- Play Button Overlay -->
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <div class="w-16 h-16 bg-[#FF3B30] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,59,48,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                            <div class="w-16 h-16 bg-[#FF803D] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,59,48,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
                                 <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
                             </div>
                         </div>
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
-                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Healthcare / Animation</div>
+                        <div class="text-[10px] font-bold text-[#FF803D] uppercase tracking-widest mb-3">Healthcare / Animation</div>
                         <h3 class="text-2xl font-bold text-[#0F172A] mb-3">AI-Powered Healthcare Platform</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">An engaging, high-impact infomercial-style animation presenting medical solutions with modern visual aesthetics.</p>
                         <div class="mt-auto flex flex-wrap gap-2">
@@ -985,13 +1029,13 @@
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
                         <!-- Play Button Overlay -->
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <div class="w-16 h-16 bg-[#FF3B30] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,59,48,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                            <div class="w-16 h-16 bg-[#FF803D] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,59,48,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
                                 <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
                             </div>
                         </div>
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
-                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Security / Motion</div>
+                        <div class="text-[10px] font-bold text-[#FF803D] uppercase tracking-widest mb-3">Security / Motion</div>
                         <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Zero Trust Security</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">A high-fidelity conceptual animation illustrating the principles of Zero Trust architecture and explicit verification.</p>
                         <div class="mt-auto flex flex-wrap gap-2">
@@ -1008,13 +1052,13 @@
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
                         <!-- Play Button Overlay -->
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <div class="w-16 h-16 bg-[#FF3B30] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,59,48,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                            <div class="w-16 h-16 bg-[#FF803D] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,59,48,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
                                 <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
                             </div>
                         </div>
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
-                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Healthcare / Animation</div>
+                        <div class="text-[10px] font-bold text-[#FF803D] uppercase tracking-widest mb-3">Healthcare / Animation</div>
                         <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Healthcare Campaigns &amp; Communications</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">An educational child safety animation explaining the difference between comfortable and uncomfortable boundaries.</p>
                         <div class="mt-auto flex flex-wrap gap-2">
@@ -1031,13 +1075,13 @@
                         <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:bg-black/40 transition-colors"></div>
                         <!-- Play Button Overlay -->
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <div class="w-16 h-16 bg-[#FF3B30] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,59,48,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
+                            <div class="w-16 h-16 bg-[#FF803D] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,59,48,0.5)] transform scale-90 group-hover:scale-100 transition-transform duration-300">
                                 <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
                             </div>
                         </div>
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
-                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Fintech / Animation</div>
+                        <div class="text-[10px] font-bold text-[#FF803D] uppercase tracking-widest mb-3">Fintech / Animation</div>
                         <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Corporate Presentation Design</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">A professional corporate video explainer highlighting capital innovation and wealth building strategies.</p>
                         <div class="mt-auto flex flex-wrap gap-2">
@@ -1054,7 +1098,7 @@
                             allowfullscreen lazyload frameborder="0" allow="clipboard-write"></iframe>
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
-                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Healthcare /
+                        <div class="text-[10px] font-bold text-[#FF803D] uppercase tracking-widest mb-3">Healthcare /
                             Motion</div>
                         <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Apollo Health Series</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">Educational motion graphic
@@ -1080,7 +1124,7 @@
                             allowfullscreen lazyload frameborder="0"></iframe>
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
-                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Enterprise /
+                        <div class="text-[10px] font-bold text-[#FF803D] uppercase tracking-widest mb-3">Enterprise /
                             Google SME</div>
                         <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Corporate Presentation Design</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">C-level presentation
@@ -1127,7 +1171,7 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
-                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">Brand / Digital</div>
+                        <div class="text-[10px] font-bold text-[#FF803D] uppercase tracking-widest mb-3">Brand / Digital</div>
                         <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Aspiration</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">Brand communication and visual creative asset development.</p>
                         <div class="mt-auto flex flex-wrap gap-2">
@@ -1169,7 +1213,7 @@
                             allowfullscreen></iframe>
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
-                        <div class="text-[10px] font-bold text-[#FF3B30] uppercase tracking-widest mb-3">EdTech /
+                        <div class="text-[10px] font-bold text-[#FF803D] uppercase tracking-widest mb-3">EdTech /
                             Animation</div>
                         <h3 class="text-2xl font-bold text-[#0F172A] mb-3">Next Education</h3>
                         <p class="text-[#334155] text-sm mb-6 leading-relaxed flex-grow">Comprehensive e-learning
@@ -1271,9 +1315,9 @@
                     <div class="w-full lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-8">
                         <div
                             class="bg-white/50 p-6 rounded-2xl border border-black/5 hover:border-blue-500/30 transition-colors">
-                            <h4 class="font-bold text-[#FF3B30] text-lg mb-4 flex items-center gap-2"><span
+                            <h4 class="font-bold text-[#FF803D] text-lg mb-4 flex items-center gap-2"><span
                                     class="text-2xl">🎬</span> Production</h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                            <div class="skill-tool-grid grid gap-4 mt-6">
                                 <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">After Effects</div>
                                 <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Premiere Pro</div>
                                 <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Photoshop</div>
@@ -1287,7 +1331,7 @@
                             class="bg-white/50 p-6 rounded-2xl border border-black/5 hover:border-purple-500/30 transition-colors">
                             <h4 class="font-bold text-purple-400 text-lg mb-4 flex items-center gap-2"><span
                                     class="text-2xl">🎯</span> Strategy</h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                            <div class="skill-tool-grid grid gap-4 mt-6">
                                 <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">PowerPoint</div>
                                 <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Google Slides</div>
                                 <div class="px-4 py-3 bg-white border border-black/10 text-[#0F172A] text-xs rounded-xl font-bold uppercase tracking-widest text-center shadow-md hover:shadow-xl transition-all hover:-translate-y-1">Google Gemini</div>
@@ -1309,10 +1353,10 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div class="glass-panel rounded-2xl p-10 card-hover hover:cursor-default">
                     <div
-                        class="inline-flex items-center justify-center w-16 h-16 bg-[#FF3B30]/10 border border-blue-500/20 text-[#FF3B30] rounded-2xl mb-6 text-3xl shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+                        class="inline-flex items-center justify-center w-16 h-16 bg-[#FF803D]/10 border border-blue-500/20 text-[#FF803D] rounded-2xl mb-6 text-3xl shadow-[0_0_15px_rgba(59,130,246,0.2)]">
                         🎓</div>
                     <h3 class="text-2xl font-bold text-[#0F172A] mb-2">B.A. Degree</h3>
-                    <p class="text-[#FF3B30] font-medium mb-5">Bachelor of Arts - Political Science</p>
+                    <p class="text-[#FF803D] font-medium mb-5">Bachelor of Arts - Political Science</p>
                     <div
                         class="inline-block px-4 py-1.5 bg-white border border-black/5 text-[#334155] text-xs rounded-full font-bold tracking-widest">
                         2015</div>
@@ -1362,7 +1406,7 @@
                         class="inline-flex items-center justify-center w-12 h-12 bg-[#7C4DFF]/10 border border-purple-500/20 text-purple-400 rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(168,85,247,0.2)]">
                         🏅</div>
                     <h3
-                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF3B30] transition-colors">
+                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF803D] transition-colors">
                         Google NotebookLM</h3>
                     <p class="text-[#334155] text-sm font-semibold mb-4">Udemy</p>
                     <div class="mt-auto pt-4 border-t border-black/5 w-full flex justify-between items-center">
@@ -1376,10 +1420,10 @@
                 <a href="https://www.udemy.com/certificate/UC-f7e026cf-3634-4c1b-9deb-4c30122c398a/" target="_blank"
                     class="glass-panel border-black/5 rounded-2xl p-8 flex flex-col items-start text-left shadow-xl card-hover group h-full">
                     <div
-                        class="inline-flex items-center justify-center w-12 h-12 bg-[#FF3B30]/10 border border-blue-500/20 text-[#FF3B30] rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+                        class="inline-flex items-center justify-center w-12 h-12 bg-[#FF803D]/10 border border-blue-500/20 text-[#FF803D] rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(59,130,246,0.2)]">
                         🏅</div>
                     <h3
-                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF3B30] transition-colors">
+                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF803D] transition-colors">
                         Prompt Engineering With Gemini For Beginners</h3>
                     <p class="text-[#334155] text-sm font-semibold mb-4">Udemy</p>
                     <div class="mt-auto pt-4 border-t border-black/5 w-full flex justify-between items-center">
@@ -1396,7 +1440,7 @@
                         class="inline-flex items-center justify-center w-12 h-12 bg-pink-500/10 border border-pink-500/20 text-pink-400 rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(236,72,153,0.2)]">
                         🏅</div>
                     <h3
-                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF3B30] transition-colors">
+                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF803D] transition-colors">
                         Adobe Firefly: A Guide to AI Art, Generative AI</h3>
                     <p class="text-[#334155] text-sm font-semibold mb-4">Udemy</p>
                     <div class="mt-auto pt-4 border-t border-black/5 w-full flex justify-between items-center">
@@ -1410,10 +1454,10 @@
                 <a href="https://www.udemy.com/certificate/UC-34558dba-dd01-4ba4-9ca4-a4cdd8d5d108/" target="_blank"
                     class="glass-panel border-black/5 rounded-2xl p-8 flex flex-col items-start text-left shadow-xl card-hover group h-full">
                     <div
-                        class="inline-flex items-center justify-center w-12 h-12 bg-[#7C4DFF]/10 border border-indigo-500/20 text-[#FF3B30] rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(99,102,241,0.2)]">
+                        class="inline-flex items-center justify-center w-12 h-12 bg-[#7C4DFF]/10 border border-indigo-500/20 text-[#FF803D] rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(99,102,241,0.2)]">
                         🏅</div>
                     <h3
-                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF3B30] transition-colors">
+                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF803D] transition-colors">
                         Adobe Premiere Pro CC Essentials</h3>
                     <p class="text-[#334155] text-sm font-semibold mb-4">Udemy</p>
                     <div class="mt-auto pt-4 border-t border-black/5 w-full flex justify-between items-center">
@@ -1430,7 +1474,7 @@
                         class="inline-flex items-center justify-center w-12 h-12 bg-teal-500/10 border border-teal-500/20 text-teal-400 rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(20,184,166,0.2)]">
                         🏅</div>
                     <h3
-                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF3B30] transition-colors">
+                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF803D] transition-colors">
                         Adobe After Effects CC Bootcamp</h3>
                     <p class="text-[#334155] text-sm font-semibold mb-4">Udemy</p>
                     <div class="mt-auto pt-4 border-t border-black/5 w-full flex justify-between items-center">
@@ -1444,10 +1488,10 @@
                 <a href="https://www.udemy.com/certificate/UC-a8e13086-bd34-412d-b42c-c48e175fee60/" target="_blank"
                     class="glass-panel border-black/5 rounded-2xl p-8 flex flex-col items-start text-left shadow-xl card-hover group h-full">
                     <div
-                        class="inline-flex items-center justify-center w-12 h-12 bg-[#FF3B30]/10 border border-emerald-500/20 text-[#FF3B30] rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                        class="inline-flex items-center justify-center w-12 h-12 bg-[#FF803D]/10 border border-emerald-500/20 text-[#FF803D] rounded-xl mb-5 text-xl shadow-[0_0_15px_rgba(16,185,129,0.2)]">
                         🏅</div>
                     <h3
-                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF3B30] transition-colors">
+                        class="text-xl font-bold text-[#0F172A] mb-2 leading-tight group-hover:text-[#FF803D] transition-colors">
                         Google Gemini 2.5: Master AI for Smarter Work</h3>
                     <p class="text-[#334155] text-sm font-semibold mb-4">Udemy</p>
                     <div class="mt-auto pt-4 border-t border-black/5 w-full flex justify-between items-center">
@@ -1471,13 +1515,13 @@
                 </button>
             </div>
             <div class="px-8 pb-12 md:px-12">
-                <div class="text-[11px] font-extrabold text-[#FF3B30] uppercase tracking-[0.2em] mb-4">Project Documentation</div>
+                <div class="text-[11px] font-extrabold text-[#FF803D] uppercase tracking-[0.2em] mb-4">Project Documentation</div>
                 <h2 class="text-4xl md:text-5xl font-black text-white mb-8 tracking-tight">CRM Medicine Presentation</h2>
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                     <div class="space-y-8">
                         <div>
-                            <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-4">Objective</h4>
+                            <h4 class="text-[#FF803D] font-bold uppercase text-xs tracking-widest mb-4">Objective</h4>
                             <p class="text-neutral-400 leading-relaxed">Create a cinematic healthcare presentation highlighting:</p>
                             <ul class="mt-2 space-y-2 text-neutral-300">
                                 <li class="flex gap-2"><span class="text-emerald-500">✓</span> Leadership in CRM healthcare</li>
@@ -1487,15 +1531,15 @@
                         </div>
                         
                         <div>
-                            <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-4">Core Message</h4>
-                            <div class="bg-[#FF3B30]/10 border-l-4 border-emerald-500 p-6 rounded-r-xl">
+                            <h4 class="text-[#FF803D] font-bold uppercase text-xs tracking-widest mb-4">Core Message</h4>
+                            <div class="bg-[#FF803D]/10 border-l-4 border-emerald-500 p-6 rounded-r-xl">
                                 <p class="text-xl text-white font-medium italic leading-relaxed">“We are leaders in CRM care, and together we can improve 1 billion lives globally.”</p>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-6">
                             <div>
-                                <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-3">Target Audience</h4>
+                                <h4 class="text-[#FF803D] font-bold uppercase text-xs tracking-widest mb-3">Target Audience</h4>
                                 <ul class="text-neutral-300 text-sm space-y-1">
                                     <li>Healthcare Professionals</li>
                                     <li>Pharma Stakeholders</li>
@@ -1504,7 +1548,7 @@
                                 </ul>
                             </div>
                             <div>
-                                <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-3">Key Topics</h4>
+                                <h4 class="text-[#FF803D] font-bold uppercase text-xs tracking-widest mb-3">Key Topics</h4>
                                 <ul class="text-neutral-300 text-sm space-y-1">
                                     <li>Type-2 Diabetes (T2D)</li>
                                     <li>Chronic Kidney Disease (CKD)</li>
@@ -1517,7 +1561,7 @@
                     
                     <div class="space-y-8">
                         <div class="bg-white/5 p-6 rounded-2xl border border-white/5">
-                            <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-4">Creative Direction</h4>
+                            <h4 class="text-[#FF803D] font-bold uppercase text-xs tracking-widest mb-4">Creative Direction</h4>
                             <div class="space-y-4">
                                 <div class="flex items-center gap-4">
                                     <div class="w-12 h-12 rounded-xl bg-neutral-900 flex items-center justify-center text-xl">🎬</div>
@@ -1537,7 +1581,7 @@
                         </div>
 
                         <div>
-                            <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-4">Color Palette</h4>
+                            <h4 class="text-[#FF803D] font-bold uppercase text-xs tracking-widest mb-4">Color Palette</h4>
                             <div class="flex gap-3">
                                 <div class="group relative">
                                     <div class="w-10 h-10 rounded-lg shadow-lg border border-black/5" style="background-color: #00E47C"></div>
@@ -1559,9 +1603,9 @@
                         </div>
 
                         <div>
-                            <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-4">Deliverables</h4>
+                            <h4 class="text-[#FF803D] font-bold uppercase text-xs tracking-widest mb-4">Deliverables</h4>
                             <div class="flex flex-wrap gap-2">
-                                <a href="Images/A New Dawn in Medicine.pdf" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-[#FF3B30] text-white text-xs rounded-lg font-bold transition-colors flex items-center gap-2">
+                                <a href="Images/A New Dawn in Medicine.pdf" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-[#FF803D] text-white text-xs rounded-lg font-bold transition-colors flex items-center gap-2">
                                     <span>PPT Presentation</span>
                                     <span class="text-[10px]">⬇</span>
                                 </a>
@@ -1573,7 +1617,7 @@
                 </div>
                 
                 <div class="mt-12 pt-12 border-t border-black/5">
-                    <h4 class="text-[#FF3B30] font-bold uppercase text-xs tracking-widest mb-6">Scene Summary</h4>
+                    <h4 class="text-[#FF803D] font-bold uppercase text-xs tracking-widest mb-6">Scene Summary</h4>
                     <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
                         <div class="p-4 bg-white/30 border border-black/5 rounded-xl text-center">
                             <div class="text-[#0F172A] font-bold text-[10px] mb-1">New Dawn</div>
@@ -1694,10 +1738,10 @@
                         <div>
                             <h4 class="text-orange-400 font-bold uppercase text-xs tracking-widest mb-4">Motion Features</h4>
                             <div class="grid grid-cols-2 gap-4">
-                                <div class="px-4 py-4 bg-white rounded-xl border border-black/10 text-xs text-[#0F172A] font-bold uppercase tracking-widest text-center shadow-sm hover:border-[#FF3B30]/30 transition-colors">Kinetic Typography</div>
-                                <div class="px-4 py-4 bg-white rounded-xl border border-black/10 text-xs text-[#0F172A] font-bold uppercase tracking-widest text-center shadow-sm hover:border-[#FF3B30]/30 transition-colors">Seamless Transitions</div>
-                                <div class="px-4 py-4 bg-white rounded-xl border border-black/10 text-xs text-[#0F172A] font-bold uppercase tracking-widest text-center shadow-sm hover:border-[#FF3B30]/30 transition-colors">Dynamic Motion</div>
-                                <div class="px-4 py-4 bg-white rounded-xl border border-black/10 text-xs text-[#0F172A] font-bold uppercase tracking-widest text-center shadow-sm hover:border-[#FF3B30]/30 transition-colors">Audio-Sync</div>
+                                <div class="px-4 py-4 bg-white rounded-xl border border-black/10 text-xs text-[#0F172A] font-bold uppercase tracking-widest text-center shadow-sm hover:border-[#FF803D]/30 transition-colors">Kinetic Typography</div>
+                                <div class="px-4 py-4 bg-white rounded-xl border border-black/10 text-xs text-[#0F172A] font-bold uppercase tracking-widest text-center shadow-sm hover:border-[#FF803D]/30 transition-colors">Seamless Transitions</div>
+                                <div class="px-4 py-4 bg-white rounded-xl border border-black/10 text-xs text-[#0F172A] font-bold uppercase tracking-widest text-center shadow-sm hover:border-[#FF803D]/30 transition-colors">Dynamic Motion</div>
+                                <div class="px-4 py-4 bg-white rounded-xl border border-black/10 text-xs text-[#0F172A] font-bold uppercase tracking-widest text-center shadow-sm hover:border-[#FF803D]/30 transition-colors">Audio-Sync</div>
                             </div>
                         </div>
 
@@ -1721,15 +1765,15 @@
     <section id="contact" class="scroll-mt-32 py-16">
         <div class="bg-[#0F172A] rounded-none px-8 md:px-14 py-14 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
             <div>
-                <p class="text-xs font-bold uppercase tracking-[0.35em] text-[#FF3B30] mb-4">Start a Conversation</p>
+                <p class="text-xs font-bold uppercase tracking-[0.35em] text-[#FF803D] mb-4">Start a Conversation</p>
                 <h2 class="text-3xl md:text-5xl font-bold">Let’s create something clear, memorable and effective.</h2>
             </div>
             <div class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
                 <a href="mailto:lakkamprashanth7032@gmail.com?subject=Website%20Enquiry&body=Hello%20Prashanth%2C%0A%0A"
                     target="_blank"
-                    class="px-7 py-4 rounded-xl bg-[#FF3B30] text-white font-bold text-center hover:bg-white hover:text-[#0F172A] transition-colors"
+                    class="w-full sm:w-52 whitespace-nowrap px-4 py-4 rounded-xl bg-[#FF803D] text-white font-bold text-center hover:bg-white hover:text-[#0F172A] transition-colors"
                     aria-label="Email Prashanth Lakkam at lakkamprashanth7032@gmail.com">Email Me</a>
-                <a href="tel:+919963637745" class="px-7 py-4 rounded-xl border border-white/20 font-bold text-center hover:border-[#FF3B30] hover:text-[#FF3B30] transition-colors">Call +91 99636 37745</a>
+                <a href="tel:+919963637745" class="w-full sm:w-52 whitespace-nowrap px-4 py-4 rounded-xl border border-white/20 font-bold text-center hover:border-[#FF803D] hover:text-[#FF803D] transition-colors">Call +91 99636 37745</a>
             </div>
         </div>
     </section>
@@ -1741,7 +1785,7 @@
                 <div class="space-y-8">
                     <div class="flex items-center group">
                         <div class="font-extrabold text-2xl tracking-tighter text-white">
-                            PRASHANTH<span class="text-[#FF3B30]">.</span>
+                            PRASHANTH<span class="text-[#FF803D]">.</span>
                         </div>
                     </div>
                     <p class="text-sm leading-relaxed max-w-xs font-light text-neutral-500">
@@ -1752,36 +1796,36 @@
                 <div class="space-y-8">
                     <h4 class="text-white font-bold uppercase text-xs tracking-[0.2em]">Navigation</h4>
                     <ul class="space-y-4 text-sm font-light">
-                        <li><a href="#about" class="hover:text-[#FF3B30] transition-colors">About</a></li>
-                        <li><a href="#experience" class="hover:text-[#FF3B30] transition-colors">Experience</a></li>
-                        <li><a href="projects.html" class="hover:text-[#FF3B30] transition-colors">Portfolio</a></li>
-                        <li><a href="#skills" class="hover:text-[#FF3B30] transition-colors">Skills</a></li>
+                        <li><a href="#about-me" class="hover:text-[#FF803D] transition-colors">About</a></li>
+                        <li><a href="#experience" class="hover:text-[#FF803D] transition-colors">Experience</a></li>
+                        <li><a href="projects.html" class="hover:text-[#FF803D] transition-colors">Portfolio</a></li>
+                        <li><a href="#skills" class="hover:text-[#FF803D] transition-colors">Skills</a></li>
                     </ul>
                 </div>
 
                 <div class="space-y-8">
                     <h4 class="text-white font-bold uppercase text-xs tracking-[0.2em]">Connect</h4>
                     <ul class="space-y-4 text-sm font-light">
-                        <li><a href="mailto:lakkamprashanth7032@gmail.com" class="hover:text-[#FF3B30] transition-colors flex items-center gap-3"><span class="text-[#FF3B30]">✉</span> lakkamprashanth7032@gmail.com</a></li>
-                        <li><a href="tel:9963637745" class="hover:text-[#FF3B30] transition-colors flex items-center gap-3"><span class="text-[#FF3B30]">☏</span> +91 9963637745</a></li>
-                        <li><a href="https://www.behance.net/prashanthlakkam1" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF3B30] transition-colors flex items-center gap-3"><span class="text-[#FF3B30]">🎨</span> Behance Portfolio</a></li>
-                        <li><a href="https://www.linkedin.com/in/prashanth-lakkam-a92340203/" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF3B30] transition-colors flex items-center gap-3"><span class="text-[#FF3B30]">in</span> LinkedIn Profile</a></li>
+                        <li><a href="mailto:lakkamprashanth7032@gmail.com" class="hover:text-[#FF803D] transition-colors flex items-center gap-3"><span class="text-[#FF803D]">✉</span> lakkamprashanth7032@gmail.com</a></li>
+                        <li><a href="tel:9963637745" class="hover:text-[#FF803D] transition-colors flex items-center gap-3"><span class="text-[#FF803D]">☏</span> +91 9963637745</a></li>
+                        <li><a href="https://www.behance.net/prashanthlakkam1" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF803D] transition-colors flex items-center gap-3"><span class="text-[#FF803D]">🎨</span> Behance Portfolio</a></li>
+                        <li><a href="https://www.linkedin.com/in/prashanth-lakkam-a92340203/" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF803D] transition-colors flex items-center gap-3"><span class="text-[#FF803D]">in</span> LinkedIn Profile</a></li>
                     </ul>
                 </div>
 
                 <div class="space-y-8">
                     <h4 class="text-white font-bold uppercase text-xs tracking-[0.2em]">Location</h4>
                     <div class="flex items-start gap-3 text-sm font-light text-neutral-500">
-                        <span class="text-[#FF3B30]">📍</span> Hyderabad, Telangana, India
+                        <span class="text-[#FF803D]">📍</span> Hyderabad, Telangana, India
                     </div>
                     <div class="pt-4">
-                        <a href="projects.html" class="inline-block px-6 py-2 border border-white/10 rounded-full text-xs font-bold text-white hover:bg-[#FF3B30] hover:border-[#FF3B30] transition-all">View All Work</a>
+                        <a href="#portfolio" class="inline-block px-6 py-2 border border-white/10 rounded-full text-xs font-bold text-white hover:bg-[#FF803D] hover:border-[#FF803D] transition-all">View All Work</a>
                     </div>
                 </div>
             </div>
             
             <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-                <p class="text-xs text-neutral-600 font-medium tracking-wide">© 2026 Prashanth Lakkam. All rights reserved.</p>
+                <p class="text-xs text-neutral-500 font-medium tracking-wide">© 2026 Prashanth Lakkam. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -1799,7 +1843,7 @@
 
     <!-- Scroll to Top Button -->
     <button id="scrollToTopBtn" aria-label="Scroll to top"
-        class="fixed bottom-28 right-8 z-40 bg-[#F8F9FA] text-[#0F0F0F] p-3 rounded-full shadow-2xl border border-neutral-200 hover:bg-[#FF3B30] hover:text-[#0F172A] transition-all duration-500 transform translate-y-20 opacity-0 flex items-center justify-center group pointer-events-none">
+        class="fixed bottom-28 right-8 z-40 bg-[#F8F9FA] text-[#0F0F0F] p-3 rounded-full shadow-2xl border border-neutral-200 hover:bg-[#FF803D] hover:text-[#0F172A] transition-all duration-500 transform translate-y-20 opacity-0 flex items-center justify-center group pointer-events-none">
         <svg class="w-6 h-6 group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor"
             viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path>
@@ -2009,7 +2053,7 @@
                 b.onclick = () => { document.querySelectorAll('.timeline-item').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderJ(job); };
                 nav.appendChild(b);
             });
-            function renderJ(j) { detail.innerHTML = `<div class="experience-content animate-fade-in"><div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div><h3 class="text-3xl font-extrabold text-[#0F172A] relative z-10">${j.role}</h3><p class="text-xl text-[#FF3B30] font-bold relative z-10">${j.company}</p><p class="text-sm text-[#334155] font-semibold mt-2 mb-2 relative z-10">${j.client ? j.client + ' · ' : ''}${j.location}</p><p class="text-sm text-[#334155] mb-6 relative z-10">${j.duration}</p><ul class="space-y-5 relative z-10">${j.highlights.map(h => `<li class="flex gap-3 items-start"><span class="text-[#FF3B30] text-lg mt-0.5">◈</span><span class="text-[#334155] leading-relaxed font-medium">${h}</span></li>`).join('')}</ul></div>`; }
+            function renderJ(j) { detail.innerHTML = `<div class="experience-content animate-fade-in"><div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div><h3 class="text-3xl font-extrabold text-[#0F172A] relative z-10">${j.role}</h3><p class="text-xl text-[#FF803D] font-bold relative z-10">${j.company}</p><p class="text-sm text-[#334155] font-semibold mt-2 mb-2 relative z-10">${j.client ? j.client + ' · ' : ''}${j.location}</p><p class="text-sm text-[#334155] mb-6 relative z-10">${j.duration}</p><ul class="space-y-5 relative z-10">${j.highlights.map(h => `<li class="flex gap-3 items-start"><span class="text-[#FF803D] text-lg mt-0.5">◈</span><span class="text-[#334155] leading-relaxed font-medium">${h}</span></li>`).join('')}</ul></div>`; }
             renderJ(expData[0]);
 
             const ctx = document.getElementById('skillsChart').getContext('2d');
